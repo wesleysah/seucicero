@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu Cícero — Ética Contabilidade Sá</title>
+<style>
+/* VOICE ferramenta de trabalho calma e segura, para usar todo dia sem medo de errar
+   IDEA o quadro de escala do escritório: uma fileira por pessoa, folgas como fichas coloridas, conferência ao lado
+   PICTURE a grade do mês, agrupada por setor, com férias e licenças como faixas contínuas
+   COLOUR branco, tinta #14212b, barra lateral #14262f, azul-ardósia #2f5d8a para folga, vermelho #e5484d só para problema
+   TYPE Instrument Sans 400/600 + Instrument Serif itálico em uma palavra do título
+   LAYOUT barra lateral de clientes | cabeçalho e abas | grade larga + painel de conferência; abaixo de 900px tudo empilha */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a20);--ink:light-dark(#14212b,#e8eef2);--mute:light-dark(#5d6b75,#93a3ae);--line:light-dark(#e3e8ec,#24343d);--soft:light-dark(#f4f7f9,#152229);--soft2:light-dark(#eaf0f4,#1b2b33);
+--side:light-dark(#14262f,#0a1419);--sideInk:#e9f1f5;--sideMute:#8fa6b2;
+--fol:light-dark(#2f5d8a,#5b8fc4);--folInk:light-dark(#ffffff,#0a1419);
+--red:light-dark(#d93a3f,#ff6b6f);--redSoft:light-dark(#fdecec,#3a1a1c);
+--ok:light-dark(#1f7a4d,#58c48d);--okSoft:light-dark(#e6f4ec,#11291d);
+--hat:light-dark(#d9dee2,#33424a);--absBg:light-dark(#f1f3f4,#1a262c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.015em;line-height:1.1}
+em.s{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--fol) 70%,transparent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);color:var(--sideInk);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:12px;padding:22px 18px 18px}
+.logo svg{flex:none}
+.logo b{display:block;font-size:20px;line-height:1.1}
+.logo small{color:var(--sideMute);font-size:13px}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 6px;color:var(--sideMute);font-size:13px;font-weight:600}
+.sh button{border:0;background:none;color:var(--sideInk);font-size:13px;font-weight:600;padding:6px 8px;border-radius:6px}
+.sh button:hover{background:rgba(255,255,255,.08)}
+.clients{flex:1;overflow:auto;padding:0 10px 10px}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--sideInk);padding:10px 12px;border-radius:10px;margin-bottom:2px}
+.cl:hover{background:rgba(255,255,255,.06)}
+.cl[aria-current=true]{background:rgba(255,255,255,.12)}
+.cl b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl small{grid-column:1;color:var(--sideMute);font-size:13px}
+.badge{grid-row:1/3;grid-column:2;min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;font-weight:700;padding:0 7px}
+.badge.bad{background:var(--red);color:#fff}
+.badge.good{background:rgba(88,196,141,.18);color:#7fdcab}
+.sidefoot{border-top:1px solid rgba(255,255,255,.1);padding:14px 16px 18px;display:grid;gap:8px}
+.sbtn{display:flex;align-items:center;gap:10px;width:100%;border:1px solid rgba(255,255,255,.16);background:none;color:var(--sideInk);border-radius:8px;min-height:40px;padding:6px 12px;font-size:14px;font-weight:600}
+.sbtn:hover{background:rgba(255,255,255,.06)}
+.saved{color:var(--sideMute);font-size:13px}
+.mobsel{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.clients,.sh{display:none}.mobsel{display:block;padding:0 16px 14px}.mobsel select{width:100%;min-height:44px;border-radius:8px;border:0;padding:8px 10px;font-size:16px;color:#14212b}.sidefoot{grid-template-columns:1fr 1fr;padding-top:12px}.saved{grid-column:1/-1}}
+</style>
+<div id="onlineGate" style="position:fixed;inset:0;z-index:100;background:#f8f8fa;display:grid;place-content:center;text-align:center"><b>Seu Cícero</b><small>Ética Contabilidade Sá</small><p id="onlineMessage">Abrindo o escritório…</p><button id="onlineReload" hidden>Conectar novamente</button></div><div class="app">
+<aside>
+  <div class="logo">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#2f5d8a"/><g fill="#fff"><rect x="7" y="9" width="5" height="5" rx="1.2" opacity=".35"/><rect x="13.5" y="9" width="5" height="5" rx="1.2" opacity=".35"/><rect x="20" y="9" width="5" height="5" rx="1.2" opacity=".35"/><rect x="26.5" y="9" width="5" height="5" rx="1.2"/><rect x="7" y="16.5" width="5" height="5" rx="1.2"/><rect x="13.5" y="16.5" width="5" height="5" rx="1.2" opacity=".35"/><rect x="20" y="16.5" width="5" height="5" rx="1.2" opacity=".35"/><rect x="26.5" y="16.5" width="5" height="5" rx="1.2" opacity=".35"/><rect x="7" y="24" width="5" height="5" rx="1.2" opacity=".35"/><rect x="13.5" y="24" width="5" height="5" rx="1.2" opacity=".35"/><rect x="20" y="24" width="5" height="5" rx="1.2" fill="#ff8a8d"/><rect x="26.5" y="24" width="5" height="5" rx="1.2" opacity=".35"/></g></svg>
+    <div><b>Seu Cícero</b><small>Ética Contabilidade Sá</small></div>
+  </div>
+  <div class="mobsel"><label for="mobEmp" class="saved">Cliente</label><select id="mobEmp"></select></div>
+  <div class="sh"><span>Clientes</span><button id="addEmp" title="Cadastrar novo cliente">+ Novo</button></div>
+  <input id="clientSearch" type="search" aria-label="Buscar empresa" placeholder="Buscar empresa"><nav class="clients" id="clients" aria-label="Clientes"></nav>
+  <div class="sidefoot">
+    <details><summary>Cópias de segurança</summary><button class="sbtn" id="bkpBtn"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0-3-3m3 3 3-3M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Salvar cópia de segurança</button>
+    <label class="sbtn" for="restFile"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V3m0 0L5 6m3-3 3 3M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Restaurar cópia</label>
+    <input type="file" id="restFile" accept=".json,application/json" hidden></details>
+    <span class="saved" id="officeAccount"></span><form method="post" action="/sair"><button class="sbtn" type="submit">Sair</button></form><span class="saved" id="saveLbl"></span>
+  </div>
+</aside>
+
+<div>
+<style>
+.head{padding:26px max(20px,2.5vw) 0;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between}
+.head h1{font-size:32px;text-wrap:balance}
+.head .sub{color:var(--mute);font-size:15px;margin-top:6px}
+.hctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.month{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.month button{border:0;background:none;width:44px;height:44px;font-size:20px;color:var(--mute)}
+.month button:hover{background:var(--soft);color:var(--ink)}
+.month span{min-width:150px;text-align:center;font-weight:600;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--fol);border-color:var(--fol);color:var(--folInk)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent}
+.btn.dang{color:var(--red)}
+.btn:disabled{opacity:.4;cursor:default}
+.tabs{display:flex;gap:4px;padding:18px max(20px,2.5vw) 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;padding:10px 14px 12px;font-weight:600;font-size:15px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs .cnt{display:inline-block;margin-left:6px;font-size:13px;color:var(--mute);font-weight:500}
+main{padding:24px max(20px,2.5vw) 48px}
+</style>
+<section id="noCompany" class="empty" hidden><h2>Nenhuma empresa cadastrada</h2><p>Cadastre uma empresa para começar a montar a escala.</p><button class="btn pri" id="startCompany">Cadastrar empresa</button></section>
+<header class="head">
+  <div><h1 id="title"></h1><div class="sub" id="subtitle"></div></div>
+  <div class="hctl">
+    <div class="month"><button id="prevM" aria-label="Mês anterior">&lsaquo;</button><span id="mesLbl" class="num"></span><button id="nextM" aria-label="Próximo mês">&rsaquo;</button></div>
+    <button class="btn" id="csvBtn" title="Baixar a escala do mês para abrir no Excel">Excel</button>
+    <button class="btn pri" id="printBtn"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2.5V6.5h11V12H12M4 10h8v4H4z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>Imprimir</button>
+  </div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-t="escala">Escala do mês</button>
+  <button role="tab" data-t="func">Funcionários<span class="cnt" id="cntF"></span></button>
+  <button role="tab" data-t="pay">Salários</button>
+  <button role="tab" data-t="hol">Feriados</button>
+  <button role="tab" data-t="emp">Dados da empresa</button>
+  <button role="tab" data-t="regras">Regras da lei</button>
+</nav>
+
+<main>
+<style>
+.tip{display:flex;gap:16px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:14px 18px;margin-bottom:20px}
+.tip ol{margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px;flex:1;font-size:15px}
+.tip b{display:block;margin-bottom:4px}
+@media(max-width:1000px){.tip ol{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;margin-bottom:20px}
+.kpi{padding:14px 18px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:0}
+.kpi small{display:block;color:var(--mute);font-size:13px;font-weight:500}
+.kpi b{display:block;font-size:25px;font-weight:600;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:13px}
+.kpi.bad b{color:var(--red)}
+.kpi.good b{color:var(--ok)}
+@media(max-width:760px){.kpis{grid-template-columns:1fr}.kpi{border-left:0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0}}
+.work{display:flex;flex-direction:column;gap:20px}
+.work .check{order:-1}
+</style>
+<section id="v-escala">
+  <details class="tip" id="tip" hidden><summary>Como usar a escala</summary>
+    <div>
+      <ol><li>Cadastre os funcionários e diga a turma de cada um (A ou B).</li><li>O mês aparece montado sozinho. Clique num dia para marcar falta, atestado ou trocar folga.</li><li>Veja o painel "Conferência": se ficar tudo verde, é só imprimir.</li></ol>
+    </div>
+    <button class="btn ghost" id="tipX" aria-label="Fechar dica">Entendi</button>
+  </details>
+  <div class="kpis" id="kpis"></div>
+  <div class="work">
+    <div class="gridwrap">
+<style>
+.gridbox{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:calc(100vh - 120px)}
+table.g{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+.g th,.g td{padding:0;border-bottom:1px solid var(--line);text-align:center}
+.g thead th{position:sticky;top:0;z-index:3;background:var(--bg);font-weight:600;padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.g thead .d{display:block;font-size:15px;line-height:1.1}
+.g thead .w{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-top:2px}
+.g th.we,.g td.we{background:var(--soft)}
+.g thead th.we{background:var(--soft)}
+.g th.hol .d,.g th.hol .w{color:var(--red)}
+.g th.today .d{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:12px;background:var(--ink);color:var(--bg)}
+.g .nm{position:sticky;left:0;z-index:2;background:var(--bg);text-align:left;padding:7px 12px 7px 14px;border-right:1px solid var(--line)}
+.g thead .nm{z-index:4;vertical-align:bottom;font-size:13px;color:var(--mute);font-weight:600}
+.person{display:flex;align-items:center;gap:10px}
+.av{flex:none;width:30px;height:30px;border-radius:15px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft2);color:var(--ink)}
+.av.A{background:color-mix(in srgb,var(--fol) 18%,var(--bg));color:var(--fol)}
+.av.B{background:color-mix(in srgb,#b0702a 18%,var(--bg));color:light-dark(#8a5517,#e3a866)}
+.person b{display:block;font-weight:600;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.person small{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g tr.grp td{background:var(--bg);text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:14px 16px 6px;border-bottom:1px solid var(--line)}
+.g tr.grp td.nm{z-index:2}
+.g tbody tr:not(.grp):not(.cov):hover td{background:color-mix(in srgb,var(--fol) 5%,var(--bg))}
+.g tbody tr:not(.grp):not(.cov):hover td.nm{background:color-mix(in srgb,var(--fol) 5%,var(--bg))}
+.c{display:grid;place-items:center;width:100%;height:42px;border:0;background:none;padding:0;position:relative;font-size:13px;font-weight:600}
+.c i{display:grid;place-items:center;width:22px;height:26px;border-radius:6px;font-style:normal}
+.c.T i{color:var(--mute)}
+.c.T:hover i{background:var(--soft2)}
+
+.c.F i{background:var(--fol);color:var(--folInk)}
+.c.FE i{background:var(--redSoft);color:var(--red)}
+.c.FA i,.c.AT i{box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+.c.ab i{width:100%;border-radius:0;background:repeating-linear-gradient(135deg,var(--absBg) 0 5px,var(--hat) 5px 6px)}
+.c.ab.s i{border-radius:6px 0 0 6px;margin-left:3px;width:calc(100% - 3px)}
+.c.ab.e i{border-radius:0 6px 6px 0;margin-right:3px;width:calc(100% - 3px)}
+.c.ab.s.e i{border-radius:6px;width:22px;margin:0}
+.c .lb{position:absolute;left:7px;top:50%;transform:translateY(-50%);z-index:1;white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink);background:var(--absBg);padding:1px 8px;border-radius:5px;pointer-events:none}
+.c.man::after{content:"";position:absolute;top:6px;right:3px;width:7px;height:7px;border-radius:4px;background:#e09b2d;box-shadow:0 0 0 2px var(--bg)}
+.c.warn i{outline:2px solid var(--red);outline-offset:1px}
+.c.hl i{outline:3px solid #e09b2d;outline-offset:1px}
+.g td.tot,.g th.tot{padding:0 10px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.g th.tot{font-size:13px;color:var(--mute);vertical-align:bottom}
+.g th.tot.first,.g td.tot.first{border-left:1px solid var(--line)}
+.g tr.cov td{background:var(--soft);font-size:13px;font-weight:600;height:40px;color:var(--mute);border-bottom:0}
+.g tr.cov td.nm{background:var(--soft);color:var(--ink)}
+.g tr.cov td.zero{color:var(--red);background:var(--redSoft)}
+.g tr.cov td.hlc{box-shadow:inset 0 0 0 3px #e09b2d}
+.g td.sep,.g th.sep{border-left:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .c{width:auto;height:auto}
+.legend .c.ab i{width:22px;margin:0;border-radius:6px}
+.empty{padding:48px 24px;text-align:center}
+.empty h3{font-size:20px;margin-bottom:8px}
+.empty p{color:var(--mute);margin:0 0 16px}
+</style>
+      <div class="gradeTitle"><h2>Escala da equipe</h2></div><div class="gridbox" id="gridbox"><table class="g" id="grid"></table></div>
+      <div class="legend" id="legend"></div>
+    </div>
+<style>
+.check{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.check .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px 18px}
+.check .top h2{font-size:20px}
+.check .top p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.check.allok{background:var(--okSoft);border-color:transparent}
+.check.allok .top h2{color:var(--ok)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:6px 12px 6px 6px;font-size:14px;font-weight:600;background:var(--soft);white-space:nowrap}
+.pill .ic{width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--okSoft);color:var(--ok)}
+.pill.no{background:var(--redSoft);color:var(--red)}
+.pill.no .ic{background:var(--red);color:#fff}
+.check.allok .pill{background:var(--bg)}
+.issues{border-top:1px solid var(--line);padding:12px 18px 14px;display:flex;flex-wrap:wrap;gap:8px}
+.issues button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 12px;font-size:14px;text-align:left;line-height:1.3}
+.issues button:hover{border-color:#e09b2d}
+.issues button[aria-pressed=true]{border-color:#e09b2d;background:#e09b2d1f;box-shadow:inset 0 0 0 1px #e09b2d}
+.issues button b{font-weight:600}
+</style>
+    <div class="check" id="check" role="region" aria-label="Conferência"></div>
+  </div>
+</section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.nw,.tbl td.st{white-space:nowrap}
+.tbl tr:hover td{background:var(--soft)}
+.tbl .act{text-align:right;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--soft2);white-space:nowrap}
+.chip.ok{background:var(--okSoft);color:var(--ok)}
+.chip.away{background:var(--absBg);color:var(--mute)}
+.strip{display:inline-grid;grid-template-columns:repeat(14,10px);gap:2px;vertical-align:middle}
+.strip i{height:16px;border-radius:2px;background:var(--soft2)}
+.strip i.f{background:var(--fol)}
+.strip i.gap{margin-left:4px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.toolbar h2{font-size:25px}
+.toolbar input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;width:260px;background:var(--bg)}
+@media(max-width:700px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:4px 0}.tbl td:first-child{grid-column:1/-1}}
+</style>
+<section id="v-func" hidden>
+  <div class="toolbar"><h2>Equipe de <em class="s" id="funcEmp"></em></h2><div style="display:flex;gap:10px;flex-wrap:wrap"><input type="search" id="q" placeholder="Buscar funcionário" aria-label="Buscar funcionário"><button class="btn pri" id="addFunc">+ Adicionar funcionário</button></div></div>
+  <div style="overflow-x:auto"><table class="tbl" id="funcTbl"></table></div>
+</section>
+
+<section id="v-pay" hidden><div id="payContent"></div></section>
+<section id="v-hol" hidden>
+  <div class="toolbar"><h2>Feriados de <span id="holYear" class="num"></span></h2></div>
+  <p style="color:var(--mute);margin:-6px 0 18px;max-width:65ch">Os nacionais entram sozinhos. Acrescente os do estado e do município do cliente, como o dia do padroeiro da cidade. Quem trabalharia nesse dia aparece com feriado na escala.</p>
+  <form class="panel" id="hForm" style="display:grid;grid-template-columns:180px minmax(0,1fr) auto;gap:12px;align-items:end;max-width:720px;margin-bottom:20px">
+    <label class="fl">Data<input type="date" id="hData" required></label>
+    <label class="fl">Nome do feriado<input type="text" id="hNome" placeholder="Ex.: Padroeira da cidade" required></label>
+    <button class="btn pri">Adicionar</button>
+  </form>
+  <table class="tbl" id="holTbl" style="max-width:720px"></table>
+</section>
+
+<style>
+.panel{background:var(--soft);border-radius:12px;padding:18px}
+label.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+label.fl .h{font-weight:400;color:var(--mute);font-size:13px}
+input[type=text],input[type=date],input[type=time],input[type=number],select.in{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;font-weight:400;width:100%}
+.form{display:grid;gap:18px;max-width:720px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);cursor:pointer}
+.opt:has(input:checked){border-color:var(--fol);box-shadow:inset 0 0 0 1px var(--fol)}
+.opt input{margin-top:4px;accent-color:var(--fol);width:18px;height:18px}
+.opt b{display:block;font-size:15px}
+.opt div>span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+@media(max-width:600px){.seg{grid-template-columns:1fr}#hForm{grid-template-columns:1fr!important}}
+</style>
+<section id="v-emp" hidden>
+  <div class="toolbar"><h2>Dados da empresa</h2><button type="button" class="btn dang" id="eDel">Excluir empresa</button></div>
+  <form class="form" id="eForm"></form>
+</section>
+
+<style>
+.rules{max-width:760px}
+.rules h3{font-size:20px;margin:28px 0 8px}
+.rules li{margin-bottom:6px}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+.tl div{padding:16px 18px;border-left:1px solid var(--line)}
+.tl div:first-child{border-left:0}
+.tl small{display:block;color:var(--mute);font-size:13px}
+.tl b{display:block;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.tl .now{background:color-mix(in srgb,var(--fol) 8%,var(--bg))}
+.tl .now b{color:var(--fol)}
+@media(max-width:600px){.tl{grid-template-columns:1fr}.tl div{border-left:0;border-top:1px solid var(--line)}.tl div:first-child{border-top:0}}
+</style>
+<section id="v-regras" class="rules" hidden>
+  <h2 style="font-size:32px">O que a escala precisa <em class="s">respeitar</em></h2>
+  <div class="tl">
+    <div><small>Até 15/12/2026</small><b class="num">44h</b>por semana</div>
+    <div class="now"><small>De 16/12/2026 a 15/12/2027</small><b class="num">42h</b>5 dias e 2 folgas</div>
+    <div><small>A partir de 16/12/2027</small><b class="num">40h</b>até 8h por dia</div>
+  </div>
+  <h3>O que o programa confere sozinho</h3>
+  <ul>
+    <li>Cada pessoa tem pelo menos 2 folgas em cada semana, de segunda a domingo.</li>
+    <li>As horas da semana não passam do limite da época.</li>
+    <li>Ninguém trabalha 7 dias ou mais seguidos.</li>
+    <li>Nenhum setor fica vazio num dia em que a empresa abre.</li>
+  </ul>
+  <h3>O que continua sendo decisão da contadora</h3>
+  <ul>
+    <li>A Emenda Constitucional 141/2026 acabou com a escala 6x1: a partir de 16/12/2026, duas folgas por semana e no máximo 42h.</li>
+    <li>42h em 5 dias dá 8h24 por dia. Uma liminar do ministro Flávio Dino (STF, 12/11/2026) permitiu isso no ano de transição, mesmo sem acordo coletivo e sem hora extra nos 24 minutos. É provisória: o plenário do STF ainda vai julgar, e a AGU pediu revisão.</li>
+    <li>A mesma liminar abriu espaço para acordos coletivos organizarem as folgas de outro jeito. Se a convenção da categoria do cliente tiver regra própria, ela vale: os avisos do programa servem para conferir, não para decidir.</li>
+    <li>Domingo ou feriado trabalhado segue as regras de sempre: folga compensatória ou pagamento em dobro.</li>
+  </ul>
+  <p style="color:var(--mute);font-size:14px">Resumo de 04/12/2026. Vale conferir as notícias do julgamento no STF antes de fechar as escalas de 2027.</p>
+</section>
+</main>
+</div>
+</div>
+
+<style>
+.drawer{position:fixed;inset:0;z-index:40;display:flex;justify-content:flex-end;background:rgba(10,20,25,.38)}
+.drawer>form{width:min(520px,100%);height:100%;background:var(--bg);overflow:auto;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:-20px 0 40px rgba(0,0,0,.15);animation:slide .18s ease-out}
+@keyframes slide{from{transform:translateX(24px);opacity:.6}}
+.drawer h2{font-size:25px}
+.dfoot{position:sticky;bottom:-24px;margin:auto -24px -24px;padding:16px 24px;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px}
+.turmas{display:grid;gap:10px}
+.turmas .opt{align-items:center}
+.turmas .opt>div{flex:1}
+.turmas [data-prev]{flex:none}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.days label{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;min-height:36px;background:var(--bg)}
+.days label:has(input:checked){background:var(--fol);border-color:var(--fol);color:var(--folInk)}
+.days input{position:absolute;opacity:0;width:1px;height:1px}
+.absr{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:8px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:10px}
+@media(max-width:520px){.absr{grid-template-columns:1fr 1fr}}
+.pop{position:fixed;z-index:50;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(10,20,25,.2);padding:12px;width:330px}
+.pop h4{margin:0 2px 2px;font-size:15px}
+.pop p{margin:0 2px 10px;font-size:13px;color:var(--mute)}
+.pop .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pop .o{display:flex;align-items:center;gap:8px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);text-align:left;padding:4px 8px;font-size:14px;font-weight:500}
+.pop .o:hover,.pop .o.cur{border-color:var(--fol);background:color-mix(in srgb,var(--fol) 6%,var(--bg))}
+.pop .o .c{width:24px;height:28px;flex:none}
+.pop kbd{margin-left:auto;font:600 12px/1 "Instrument Sans",sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:3px 5px}
+.pop .auto{grid-column:1/-1;justify-content:center;font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(10,20,25,.38);display:grid;place-items:center;z-index:60;padding:16px}
+.modal>div{background:var(--bg);border-radius:14px;padding:22px;max-width:440px;width:100%}
+.modal p{font-size:17px;margin:0 0 18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:15px;max-width:calc(100% - 32px)}
+.toast button{border:0;background:rgba(255,255,255,.14);color:inherit;border-radius:8px;padding:8px 12px;font-weight:600}
+.printhead{display:none}
+@media print{
+  @page{size:A4 landscape;margin:9mm}
+  html,body{height:auto;background:#fff;color:#000}
+  aside,.tabs,.hctl,.tip,.kpis,.check,.legend+*,.toast,.pop{display:none!important}
+  .app{display:block}.work{display:block}
+  .head{padding:0 0 4px}.head h1{font-size:20px}.head .sub{font-size:11px;margin-top:2px}
+  main{padding:0}
+  .gridbox{overflow:visible;max-height:none;border:0}
+  .g{font-size:10px}
+  .g thead th{position:static;padding:3px 0}
+  .g thead .d{font-size:10px}.g thead .w{font-size:9px}
+  .g .nm{position:static;width:150px;min-width:150px;padding:2px 6px}
+  .person b{font-size:10px}.person small{display:none}.av{display:none}.g th.today .d{background:none;color:inherit;width:auto;height:auto}
+  .c{width:22px;height:22px;font-size:9px}.c i{width:18px;height:18px;border-radius:4px}.c.ab i,.c.ab.s i,.c.ab.e i{width:22px;margin:0;border-radius:0}
+  .c .lb{font-size:9px;padding:0 4px}
+  .c.man::after,.c.T i::before{display:none}
+  .g tr.grp td{padding:4px 6px 2px;font-size:9px}
+  .g tr.cov td{height:20px;font-size:9px}
+  .g td.tot,.g th.tot{font-size:9px;padding:0 4px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .legend{font-size:9px;margin-top:6px}
+  #v-escala{display:block!important}
+}
+</style>
+<div id="layer"></div>
+<div id="toastL"></div>
+
+
+
+<script type="text/plain" id="dependency-notices">
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+# Blue Oak Model License
+
+Version 1.0.0
+
+## Purpose
+
+This license gives everyone as much permission to work with
+this software as possible, while protecting contributors
+from liability.
+
+## Acceptance
+
+In order to receive this license, you must agree to its
+rules.  The rules of this license are both obligations
+under that agreement and conditions to your license.
+You must not do anything with this software that triggers
+a rule that you cannot or will not follow.
+
+## Copyright
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe that contributor's
+copyright in it.
+
+## Notices
+
+You must ensure that everyone who gets a copy of
+any part of this software from you, with or without
+changes, also gets the text of this license or a link to
+<https://blueoakcouncil.org/license/1.0.0>.
+
+## Excuse
+
+If anyone notifies you in writing that you have not
+complied with [Notices](#notices), you can keep your
+license by taking all practical steps to comply within 30
+days after the notice.  If you do not do so, your license
+ends immediately.
+
+## Patent
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe any patent claims
+they can license or become able to license.
+
+## Reliability
+
+No contributor can revoke this license.
+
+## No Liability
+
+***As far as the law allows, this software comes as is,
+without any warranty or condition, and no contributor
+will be liable to anyone for any damages related to this
+software or this license, under any kind of legal claim.***
+</script><script>;(function (sax) {
+  // wrapper for non-node envs
+  sax.parser = function (strict, opt) {
+    return new SAXParser(strict, opt)
+  }
+  sax.SAXParser = SAXParser
+  sax.SAXStream = SAXStream
+  sax.createStream = createStream
+
+  // When we pass the MAX_BUFFER_LENGTH position, start checking for buffer overruns.
+  // When we check, schedule the next check for MAX_BUFFER_LENGTH - (max(buffer lengths)),
+  // since that's the earliest that a buffer overrun could occur.  This way, checks are
+  // as rare as required, but as often as necessary to ensure never crossing this bound.
+  // Furthermore, buffers are only tested at most once per write(), so passing a very
+  // large string into write() might have undesirable effects, but this is manageable by
+  // the caller, so it is assumed to be safe.  Thus, a call to write() may, in the extreme
+  // edge case, result in creating at most one complete copy of the string passed in.
+  // Set to Infinity to have unlimited buffers.
+  sax.MAX_BUFFER_LENGTH = 64 * 1024
+
+  var buffers = [
+    'comment',
+    'sgmlDecl',
+    'textNode',
+    'tagName',
+    'doctype',
+    'procInstName',
+    'procInstBody',
+    'entity',
+    'attribName',
+    'attribValue',
+    'cdata',
+    'script',
+  ]
+
+  sax.EVENTS = [
+    'text',
+    'processinginstruction',
+    'sgmldeclaration',
+    'doctype',
+    'comment',
+    'opentagstart',
+    'attribute',
+    'opentag',
+    'closetag',
+    'opencdata',
+    'cdata',
+    'closecdata',
+    'error',
+    'end',
+    'ready',
+    'script',
+    'opennamespace',
+    'closenamespace',
+  ]
+
+  function SAXParser(strict, opt) {
+    if (!(this instanceof SAXParser)) {
+      return new SAXParser(strict, opt)
+    }
+
+    var parser = this
+    clearBuffers(parser)
+    parser.q = parser.c = ''
+    parser.bufferCheckPosition = sax.MAX_BUFFER_LENGTH
+    parser.encoding = null;
+    parser.opt = opt || {}
+    parser.opt.lowercase = parser.opt.lowercase || parser.opt.lowercasetags
+    parser.looseCase = parser.opt.lowercase ? 'toLowerCase' : 'toUpperCase'
+    parser.opt.maxEntityCount = parser.opt.maxEntityCount || 512
+    parser.opt.maxEntityDepth = parser.opt.maxEntityDepth || 4
+    parser.entityCount = parser.entityDepth = 0
+    parser.tags = []
+    parser.closed = parser.closedRoot = parser.sawRoot = false
+    parser.tag = parser.error = null
+    parser.strict = !!strict
+    parser.noscript = !!(strict || parser.opt.noscript)
+    parser.state = S.BEGIN
+    parser.strictEntities = parser.opt.strictEntities
+    parser.ENTITIES =
+      parser.strictEntities ?
+        Object.create(sax.XML_ENTITIES)
+      : Object.create(sax.ENTITIES)
+    parser.attribList = []
+
+    // namespaces form a prototype chain.
+    // it always points at the current tag,
+    // which protos to its parent tag.
+    if (parser.opt.xmlns) {
+      parser.ns = Object.create(rootNS)
+    }
+
+    // disallow unquoted attribute values if not otherwise configured
+    // and strict mode is true
+    if (parser.opt.unquotedAttributeValues === undefined) {
+      parser.opt.unquotedAttributeValues = !strict
+    }
+
+    // mostly just for error reporting
+    parser.trackPosition = parser.opt.position !== false
+    if (parser.trackPosition) {
+      parser.position = parser.line = parser.column = 0
+    }
+    emit(parser, 'onready')
+  }
+
+  if (!Object.create) {
+    Object.create = function (o) {
+      function F() {}
+      F.prototype = o
+      var newf = new F()
+      return newf
+    }
+  }
+
+  if (!Object.keys) {
+    Object.keys = function (o) {
+      var a = []
+      for (var i in o) if (o.hasOwnProperty(i)) a.push(i)
+      return a
+    }
+  }
+
+  function checkBufferLength(parser) {
+    var maxAllowed = Math.max(sax.MAX_BUFFER_LENGTH, 10)
+    var maxActual = 0
+    for (var i = 0, l = buffers.length; i < l; i++) {
+      var len = parser[buffers[i]].length
+      if (len > maxAllowed) {
+        // Text/cdata nodes can get big, and since they're buffered,
+        // we can get here under normal conditions.
+        // Avoid issues by emitting the text node now,
+        // so at least it won't get any bigger.
+        switch (buffers[i]) {
+          case 'textNode':
+            closeText(parser)
+            break
+
+          case 'cdata':
+            emitNode(parser, 'oncdata', parser.cdata)
+            parser.cdata = ''
+            break
+
+          case 'script':
+            emitNode(parser, 'onscript', parser.script)
+            parser.script = ''
+            break
+
+          default:
+            error(parser, 'Max buffer length exceeded: ' + buffers[i])
+        }
+      }
+      maxActual = Math.max(maxActual, len)
+    }
+    // schedule the next check for the earliest possible buffer overrun.
+    var m = sax.MAX_BUFFER_LENGTH - maxActual
+    parser.bufferCheckPosition = m + parser.position
+  }
+
+  function clearBuffers(parser) {
+    for (var i = 0, l = buffers.length; i < l; i++) {
+      parser[buffers[i]] = ''
+    }
+  }
+
+  function flushBuffers(parser) {
+    closeText(parser)
+    if (parser.cdata !== '') {
+      emitNode(parser, 'oncdata', parser.cdata)
+      parser.cdata = ''
+    }
+    if (parser.script !== '') {
+      emitNode(parser, 'onscript', parser.script)
+      parser.script = ''
+    }
+  }
+
+  SAXParser.prototype = {
+    end: function () {
+      end(this)
+    },
+    write: write,
+    resume: function () {
+      this.error = null
+      return this
+    },
+    close: function () {
+      return this.write(null)
+    },
+    flush: function () {
+      flushBuffers(this)
+    },
+  }
+
+  var Stream
+  try {
+    Stream = require('stream').Stream
+  } catch (ex) {
+    Stream = function () {}
+  }
+  if (!Stream) Stream = function () {}
+
+  var streamWraps = sax.EVENTS.filter(function (ev) {
+    return ev !== 'error' && ev !== 'end'
+  })
+
+  function createStream(strict, opt) {
+    return new SAXStream(strict, opt)
+  }
+
+  function determineBufferEncoding(data, isEnd) {
+    // BOM-based detection is the most reliable signal when present.
+    if (data.length >= 2) {
+      if (data[0] === 0xff && data[1] === 0xfe) {
+        return 'utf-16le'
+      }
+
+      if (data[0] === 0xfe && data[1] === 0xff) {
+        return 'utf-16be'
+      }
+    }
+
+    if (data.length >= 3 && data[0] === 0xef && data[1] === 0xbb && data[2] === 0xbf) {
+      return 'utf8'
+    }
+
+    if (data.length >= 4) {
+      // XML documents without a BOM still start with "<?xml", which is enough
+      // to distinguish UTF-16LE/BE from UTF-8 by looking at the zero bytes.
+      if (data[0] === 0x3c && data[1] === 0x00 && data[2] === 0x3f && data[3] === 0x00) {
+        return 'utf-16le'
+      }
+
+      if (data[0] === 0x00 && data[1] === 0x3c && data[2] === 0x00 && data[3] === 0x3f) {
+        return 'utf-16be'
+      }
+
+      return 'utf8'
+    }
+
+    return isEnd ? 'utf8' : null
+  }
+
+  function SAXStream(strict, opt) {
+    if (!(this instanceof SAXStream)) {
+      return new SAXStream(strict, opt)
+    }
+
+    Stream.apply(this)
+
+    this._parser = new SAXParser(strict, opt)
+    this.writable = true
+    this.readable = true
+
+    var me = this
+
+    this._parser.onend = function () {
+      me.emit('end')
+    }
+
+    this._parser.onerror = function (er) {
+      me.emit('error', er)
+
+      // if didn't throw, then means error was handled.
+      // go ahead and clear error, so we can write again.
+      me._parser.error = null
+    }
+
+    this._decoder = null
+    this._decoderBuffer = null
+    streamWraps.forEach(function (ev) {
+      Object.defineProperty(me, 'on' + ev, {
+        get: function () {
+          return me._parser['on' + ev]
+        },
+        set: function (h) {
+          if (!h) {
+            me.removeAllListeners(ev)
+            me._parser['on' + ev] = h
+            return h
+          }
+          me.on(ev, h)
+        },
+        enumerable: true,
+        configurable: false,
+      })
+    })
+  }
+
+  SAXStream.prototype = Object.create(Stream.prototype, {
+    constructor: {
+      value: SAXStream,
+    },
+  })
+
+  SAXStream.prototype._decodeBuffer = function (data, isEnd) {
+    if (this._decoderBuffer) {
+      // Keep incomplete leading bytes until we have enough data to infer the
+      // stream encoding, then decode the buffered prefix together with the next chunk.
+      data = Buffer.concat([this._decoderBuffer, data])
+      this._decoderBuffer = null
+    }
+
+    if (!this._decoder) {
+      var encoding = determineBufferEncoding(data, isEnd)
+      if (!encoding) {
+        // A very short first chunk may not contain enough bytes to detect the
+        // encoding yet, so defer decoding until the next write/end call.
+        this._decoderBuffer = data
+        return ''
+      }
+
+      // Store the detected transport encoding so strict mode can compare it
+      // with the optional encoding declared in the XML prolog later on.
+      this._parser.encoding = encoding
+      this._decoder = new TextDecoder(encoding)
+    }
+
+    return this._decoder.decode(data, { stream: !isEnd })
+  }
+
+  SAXStream.prototype.write = function (data) {
+    if (
+      typeof Buffer === 'function' &&
+      typeof Buffer.isBuffer === 'function' &&
+      Buffer.isBuffer(data)
+    ) {
+      data = this._decodeBuffer(data, false)
+    } else if (this._decoderBuffer) {
+      // Flush any buffered binary prefix before handling a string chunk.
+      // This only matters if the caller mixes Buffer and string writes (used in test).
+      var remaining = this._decodeBuffer(Buffer.alloc(0), true)
+      if (remaining) {
+        this._parser.write(remaining)
+        this.emit('data', remaining)
+      }
+    }
+
+    this._parser.write(data.toString())
+    this.emit('data', data)
+    return true
+  }
+
+  SAXStream.prototype.end = function (chunk) {
+    if (chunk && chunk.length) {
+      this.write(chunk)
+    }
+    // Flush any remaining decoded data from the TextDecoder
+    if (this._decoderBuffer) {
+      var finalChunk = this._decodeBuffer(Buffer.alloc(0), true)
+      if (finalChunk) {
+        this._parser.write(finalChunk)
+        this.emit('data', finalChunk)
+      }
+    } else if (this._decoder) {
+      var remaining = this._decoder.decode()
+      if (remaining) {
+        this._parser.write(remaining)
+        this.emit('data', remaining)
+      }
+    }
+    this._parser.end()
+    return true
+  }
+
+  SAXStream.prototype.on = function (ev, handler) {
+    var me = this
+    if (!me._parser['on' + ev] && streamWraps.indexOf(ev) !== -1) {
+      me._parser['on' + ev] = function () {
+        var args =
+          arguments.length === 1 ?
+            [arguments[0]]
+          : Array.apply(null, arguments)
+        args.splice(0, 0, ev)
+        me.emit.apply(me, args)
+      }
+    }
+
+    return Stream.prototype.on.call(me, ev, handler)
+  }
+
+  // this really needs to be replaced with character classes.
+  // XML allows all manner of ridiculous numbers and digits.
+  var CDATAre = /^\[CDATA\[$/i
+  var DOCTYPEre = /^DOCTYPE$/i
+  var XML_NAMESPACE = 'http://www.w3.org/XML/1998/namespace'
+  var XMLNS_NAMESPACE = 'http://www.w3.org/2000/xmlns/'
+  var rootNS = { xml: XML_NAMESPACE, xmlns: XMLNS_NAMESPACE }
+
+  // http://www.w3.org/TR/REC-xml/#NT-NameStartChar
+  // This implementation works on strings, a single character at a time
+  // as such, it cannot ever support astral-plane characters (10000-EFFFF)
+  // without a significant breaking change to either this  parser, or the
+  // JavaScript language.  Implementation of an emoji-capable xml parser
+  // is left as an exercise for the reader.
+  var nameStart =
+    /[:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/
+
+  var nameBody =
+    /[:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/
+
+  var entityStart =
+    /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/
+  var entityBody =
+    /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/
+
+  function isWhitespace(c) {
+    return c === ' ' || c === '\n' || c === '\r' || c === '\t'
+  }
+
+  function isQuote(c) {
+    return c === '"' || c === "'"
+  }
+
+  function isAttribEnd(c) {
+    return c === '>' || isWhitespace(c)
+  }
+
+  function isMatch(regex, c) {
+    return regex.test(c)
+  }
+
+  function notMatch(regex, c) {
+    return !isMatch(regex, c)
+  }
+
+  var S = 0
+  sax.STATE = {
+    BEGIN: S++, // leading byte order mark or whitespace
+    BEGIN_WHITESPACE: S++, // leading whitespace
+    TEXT: S++, // general stuff
+    TEXT_ENTITY: S++, // &amp and such.
+    OPEN_WAKA: S++, // <
+    SGML_DECL: S++, // <!BLARG
+    SGML_DECL_QUOTED: S++, // <!BLARG foo "bar
+    DOCTYPE: S++, // <!DOCTYPE
+    DOCTYPE_QUOTED: S++, // <!DOCTYPE "//blah
+    DOCTYPE_DTD: S++, // <!DOCTYPE "//blah" [ ...
+    DOCTYPE_DTD_QUOTED: S++, // <!DOCTYPE "//blah" [ "foo
+    COMMENT_STARTING: S++, // <!-
+    COMMENT: S++, // <!--
+    COMMENT_ENDING: S++, // <!-- blah -
+    COMMENT_ENDED: S++, // <!-- blah --
+    CDATA: S++, // <![CDATA[ something
+    CDATA_ENDING: S++, // ]
+    CDATA_ENDING_2: S++, // ]]
+    PROC_INST: S++, // <?hi
+    PROC_INST_BODY: S++, // <?hi there
+    PROC_INST_ENDING: S++, // <?hi "there" ?
+    OPEN_TAG: S++, // <strong
+    OPEN_TAG_SLASH: S++, // <strong /
+    ATTRIB: S++, // <a
+    ATTRIB_NAME: S++, // <a foo
+    ATTRIB_NAME_SAW_WHITE: S++, // <a foo _
+    ATTRIB_VALUE: S++, // <a foo=
+    ATTRIB_VALUE_QUOTED: S++, // <a foo="bar
+    ATTRIB_VALUE_CLOSED: S++, // <a foo="bar"
+    ATTRIB_VALUE_UNQUOTED: S++, // <a foo=bar
+    ATTRIB_VALUE_ENTITY_Q: S++, // <foo bar="&quot;"
+    ATTRIB_VALUE_ENTITY_U: S++, // <foo bar=&quot
+    CLOSE_TAG: S++, // </a
+    CLOSE_TAG_SAW_WHITE: S++, // </a   >
+    SCRIPT: S++, // <script> ...
+    SCRIPT_ENDING: S++, // <script> ... <
+  }
+
+  sax.XML_ENTITIES = Object.assign(Object.create(null), {
+    amp: '&',
+    gt: '>',
+    lt: '<',
+    quot: '"',
+    apos: "'",
+  })
+
+  sax.ENTITIES = Object.assign(Object.create(null), {
+    amp: '&',
+    gt: '>',
+    lt: '<',
+    quot: '"',
+    apos: "'",
+    AElig: 198,
+    Aacute: 193,
+    Acirc: 194,
+    Agrave: 192,
+    Aring: 197,
+    Atilde: 195,
+    Auml: 196,
+    Ccedil: 199,
+    ETH: 208,
+    Eacute: 201,
+    Ecirc: 202,
+    Egrave: 200,
+    Euml: 203,
+    Iacute: 205,
+    Icirc: 206,
+    Igrave: 204,
+    Iuml: 207,
+    Ntilde: 209,
+    Oacute: 211,
+    Ocirc: 212,
+    Ograve: 210,
+    Oslash: 216,
+    Otilde: 213,
+    Ouml: 214,
+    THORN: 222,
+    Uacute: 218,
+    Ucirc: 219,
+    Ugrave: 217,
+    Uuml: 220,
+    Yacute: 221,
+    aacute: 225,
+    acirc: 226,
+    aelig: 230,
+    agrave: 224,
+    aring: 229,
+    atilde: 227,
+    auml: 228,
+    ccedil: 231,
+    eacute: 233,
+    ecirc: 234,
+    egrave: 232,
+    eth: 240,
+    euml: 235,
+    iacute: 237,
+    icirc: 238,
+    igrave: 236,
+    iuml: 239,
+    ntilde: 241,
+    oacute: 243,
+    ocirc: 244,
+    ograve: 242,
+    oslash: 248,
+    otilde: 245,
+    ouml: 246,
+    szlig: 223,
+    thorn: 254,
+    uacute: 250,
+    ucirc: 251,
+    ugrave: 249,
+    uuml: 252,
+    yacute: 253,
+    yuml: 255,
+    copy: 169,
+    reg: 174,
+    nbsp: 160,
+    iexcl: 161,
+    cent: 162,
+    pound: 163,
+    curren: 164,
+    yen: 165,
+    brvbar: 166,
+    sect: 167,
+    uml: 168,
+    ordf: 170,
+    laquo: 171,
+    not: 172,
+    shy: 173,
+    macr: 175,
+    deg: 176,
+    plusmn: 177,
+    sup1: 185,
+    sup2: 178,
+    sup3: 179,
+    acute: 180,
+    micro: 181,
+    para: 182,
+    middot: 183,
+    cedil: 184,
+    ordm: 186,
+    raquo: 187,
+    frac14: 188,
+    frac12: 189,
+    frac34: 190,
+    iquest: 191,
+    times: 215,
+    divide: 247,
+    OElig: 338,
+    oelig: 339,
+    Scaron: 352,
+    scaron: 353,
+    Yuml: 376,
+    fnof: 402,
+    circ: 710,
+    tilde: 732,
+    Alpha: 913,
+    Beta: 914,
+    Gamma: 915,
+    Delta: 916,
+    Epsilon: 917,
+    Zeta: 918,
+    Eta: 919,
+    Theta: 920,
+    Iota: 921,
+    Kappa: 922,
+    Lambda: 923,
+    Mu: 924,
+    Nu: 925,
+    Xi: 926,
+    Omicron: 927,
+    Pi: 928,
+    Rho: 929,
+    Sigma: 931,
+    Tau: 932,
+    Upsilon: 933,
+    Phi: 934,
+    Chi: 935,
+    Psi: 936,
+    Omega: 937,
+    alpha: 945,
+    beta: 946,
+    gamma: 947,
+    delta: 948,
+    epsilon: 949,
+    zeta: 950,
+    eta: 951,
+    theta: 952,
+    iota: 953,
+    kappa: 954,
+    lambda: 955,
+    mu: 956,
+    nu: 957,
+    xi: 958,
+    omicron: 959,
+    pi: 960,
+    rho: 961,
+    sigmaf: 962,
+    sigma: 963,
+    tau: 964,
+    upsilon: 965,
+    phi: 966,
+    chi: 967,
+    psi: 968,
+    omega: 969,
+    thetasym: 977,
+    upsih: 978,
+    piv: 982,
+    ensp: 8194,
+    emsp: 8195,
+    thinsp: 8201,
+    zwnj: 8204,
+    zwj: 8205,
+    lrm: 8206,
+    rlm: 8207,
+    ndash: 8211,
+    mdash: 8212,
+    lsquo: 8216,
+    rsquo: 8217,
+    sbquo: 8218,
+    ldquo: 8220,
+    rdquo: 8221,
+    bdquo: 8222,
+    dagger: 8224,
+    Dagger: 8225,
+    bull: 8226,
+    hellip: 8230,
+    permil: 8240,
+    prime: 8242,
+    Prime: 8243,
+    lsaquo: 8249,
+    rsaquo: 8250,
+    oline: 8254,
+    frasl: 8260,
+    euro: 8364,
+    image: 8465,
+    weierp: 8472,
+    real: 8476,
+    trade: 8482,
+    alefsym: 8501,
+    larr: 8592,
+    uarr: 8593,
+    rarr: 8594,
+    darr: 8595,
+    harr: 8596,
+    crarr: 8629,
+    lArr: 8656,
+    uArr: 8657,
+    rArr: 8658,
+    dArr: 8659,
+    hArr: 8660,
+    forall: 8704,
+    part: 8706,
+    exist: 8707,
+    empty: 8709,
+    nabla: 8711,
+    isin: 8712,
+    notin: 8713,
+    ni: 8715,
+    prod: 8719,
+    sum: 8721,
+    minus: 8722,
+    lowast: 8727,
+    radic: 8730,
+    prop: 8733,
+    infin: 8734,
+    ang: 8736,
+    and: 8743,
+    or: 8744,
+    cap: 8745,
+    cup: 8746,
+    int: 8747,
+    there4: 8756,
+    sim: 8764,
+    cong: 8773,
+    asymp: 8776,
+    ne: 8800,
+    equiv: 8801,
+    le: 8804,
+    ge: 8805,
+    sub: 8834,
+    sup: 8835,
+    nsub: 8836,
+    sube: 8838,
+    supe: 8839,
+    oplus: 8853,
+    otimes: 8855,
+    perp: 8869,
+    sdot: 8901,
+    lceil: 8968,
+    rceil: 8969,
+    lfloor: 8970,
+    rfloor: 8971,
+    lang: 9001,
+    rang: 9002,
+    loz: 9674,
+    spades: 9824,
+    clubs: 9827,
+    hearts: 9829,
+    diams: 9830,
+  })
+
+  Object.keys(sax.ENTITIES).forEach(function (key) {
+    var e = sax.ENTITIES[key]
+    var s = typeof e === 'number' ? String.fromCharCode(e) : e
+    sax.ENTITIES[key] = s
+  })
+
+  for (var s in sax.STATE) {
+    sax.STATE[sax.STATE[s]] = s
+  }
+
+  // shorthand
+  S = sax.STATE
+
+  function emit(parser, event, data) {
+    parser[event] && parser[event](data)
+  }
+
+  function getDeclaredEncoding(body) {
+    var match = body && body.match(/(?:^|\s)encoding\s*=\s*(['"])([^'"]+)\1/i)
+    return match ? match[2] : null
+  }
+
+  function normalizeEncodingName(encoding) {
+    if (!encoding) {
+      return null
+    }
+
+    return encoding.toLowerCase().replace(/[^a-z0-9]/g, '')
+  }
+
+  function encodingsMatch(detectedEncoding, declaredEncoding) {
+    const detected = normalizeEncodingName(detectedEncoding)
+    const declared = normalizeEncodingName(declaredEncoding)
+
+    if (!detected || !declared) {
+      return true
+    }
+
+    if (declared === 'utf16') {
+      return detected === 'utf16le' || detected === 'utf16be'
+    }
+
+    return detected === declared
+  }
+
+  function validateXmlDeclarationEncoding(parser, data) {
+    if (
+      !parser.strict ||
+      !parser.encoding ||
+      !data ||
+      data.name !== 'xml'
+    ) {
+      return
+    }
+
+    var declaredEncoding = getDeclaredEncoding(data.body)
+    if (
+      declaredEncoding &&
+      !encodingsMatch(parser.encoding, declaredEncoding)
+    ) {
+      strictFail(
+        parser,
+        'XML declaration encoding ' +
+          declaredEncoding +
+          ' does not match detected stream encoding ' +
+          parser.encoding.toUpperCase()
+      )
+    }
+  }
+
+  function emitNode(parser, nodeType, data) {
+    if (parser.textNode) closeText(parser)
+    emit(parser, nodeType, data)
+  }
+
+  function closeText(parser) {
+    parser.textNode = textopts(parser.opt, parser.textNode)
+    if (parser.textNode) emit(parser, 'ontext', parser.textNode)
+    parser.textNode = ''
+  }
+
+  function textopts(opt, text) {
+    if (opt.trim) text = text.trim()
+    if (opt.normalize) text = text.replace(/\s+/g, ' ')
+    return text
+  }
+
+  function error(parser, er) {
+    closeText(parser)
+    if (parser.trackPosition) {
+      er +=
+        '\nLine: ' +
+        parser.line +
+        '\nColumn: ' +
+        parser.column +
+        '\nChar: ' +
+        parser.c
+    }
+    er = new Error(er)
+    parser.error = er
+    emit(parser, 'onerror', er)
+    return parser
+  }
+
+  function end(parser) {
+    if (parser.sawRoot && !parser.closedRoot)
+      strictFail(parser, 'Unclosed root tag')
+    if (
+      parser.state !== S.BEGIN &&
+      parser.state !== S.BEGIN_WHITESPACE &&
+      parser.state !== S.TEXT
+    ) {
+      error(parser, 'Unexpected end')
+    }
+    closeText(parser)
+    parser.c = ''
+    parser.closed = true
+    emit(parser, 'onend')
+    SAXParser.call(parser, parser.strict, parser.opt)
+    return parser
+  }
+
+  function strictFail(parser, message) {
+    if (typeof parser !== 'object' || !(parser instanceof SAXParser)) {
+      throw new Error('bad call to strictFail')
+    }
+    if (parser.strict) {
+      error(parser, message)
+    }
+  }
+
+  function newTag(parser) {
+    if (!parser.strict) parser.tagName = parser.tagName[parser.looseCase]()
+    var parent = parser.tags[parser.tags.length - 1] || parser
+    var tag = (parser.tag = { name: parser.tagName, attributes: {} })
+
+    // will be overridden if tag contails an xmlns="foo" or xmlns:foo="bar"
+    if (parser.opt.xmlns) {
+      tag.ns = parent.ns
+    }
+    parser.attribList.length = 0
+    emitNode(parser, 'onopentagstart', tag)
+  }
+
+  function qname(name, attribute) {
+    var i = name.indexOf(':')
+    var qualName = i < 0 ? ['', name] : name.split(':')
+    var prefix = qualName[0]
+    var local = qualName[1]
+
+    // <x "xmlns"="http://foo">
+    if (attribute && name === 'xmlns') {
+      prefix = 'xmlns'
+      local = ''
+    }
+
+    return { prefix: prefix, local: local }
+  }
+
+  function attrib(parser) {
+    if (!parser.strict) {
+      parser.attribName = parser.attribName[parser.looseCase]()
+    }
+
+    if (
+      parser.attribList.indexOf(parser.attribName) !== -1 ||
+      parser.tag.attributes.hasOwnProperty(parser.attribName)
+    ) {
+      parser.attribName = parser.attribValue = ''
+      return
+    }
+
+    if (parser.opt.xmlns) {
+      var qn = qname(parser.attribName, true)
+      var prefix = qn.prefix
+      var local = qn.local
+
+      if (prefix === 'xmlns') {
+        // namespace binding attribute. push the binding into scope
+        if (local === 'xml' && parser.attribValue !== XML_NAMESPACE) {
+          strictFail(
+            parser,
+            'xml: prefix must be bound to ' +
+              XML_NAMESPACE +
+              '\n' +
+              'Actual: ' +
+              parser.attribValue
+          )
+        } else if (
+          local === 'xmlns' &&
+          parser.attribValue !== XMLNS_NAMESPACE
+        ) {
+          strictFail(
+            parser,
+            'xmlns: prefix must be bound to ' +
+              XMLNS_NAMESPACE +
+              '\n' +
+              'Actual: ' +
+              parser.attribValue
+          )
+        } else {
+          var tag = parser.tag
+          var parent = parser.tags[parser.tags.length - 1] || parser
+          if (tag.ns === parent.ns) {
+            tag.ns = Object.create(parent.ns)
+          }
+          tag.ns[local] = parser.attribValue
+        }
+      }
+
+      // defer onattribute events until all attributes have been seen
+      // so any new bindings can take effect. preserve attribute order
+      // so deferred events can be emitted in document order
+      parser.attribList.push([parser.attribName, parser.attribValue])
+    } else {
+      // in non-xmlns mode, we can emit the event right away
+      parser.tag.attributes[parser.attribName] = parser.attribValue
+      emitNode(parser, 'onattribute', {
+        name: parser.attribName,
+        value: parser.attribValue,
+      })
+    }
+
+    parser.attribName = parser.attribValue = ''
+  }
+
+  function openTag(parser, selfClosing) {
+    if (parser.opt.xmlns) {
+      // emit namespace binding events
+      var tag = parser.tag
+
+      // add namespace info to tag
+      var qn = qname(parser.tagName)
+      tag.prefix = qn.prefix
+      tag.local = qn.local
+      tag.uri = tag.ns[qn.prefix] || ''
+
+      if (tag.prefix && !tag.uri) {
+        strictFail(
+          parser,
+          'Unbound namespace prefix: ' + JSON.stringify(parser.tagName)
+        )
+        tag.uri = qn.prefix
+      }
+
+      var parent = parser.tags[parser.tags.length - 1] || parser
+      if (tag.ns && parent.ns !== tag.ns) {
+        Object.keys(tag.ns).forEach(function (p) {
+          emitNode(parser, 'onopennamespace', {
+            prefix: p,
+            uri: tag.ns[p],
+          })
+        })
+      }
+
+      // handle deferred onattribute events
+      // Note: do not apply default ns to attributes:
+      //   http://www.w3.org/TR/REC-xml-names/#defaulting
+      for (var i = 0, l = parser.attribList.length; i < l; i++) {
+        var nv = parser.attribList[i]
+        var name = nv[0]
+        var value = nv[1]
+        var qualName = qname(name, true)
+        var prefix = qualName.prefix
+        var local = qualName.local
+        var uri = prefix === '' ? '' : tag.ns[prefix] || ''
+        var a = {
+          name: name,
+          value: value,
+          prefix: prefix,
+          local: local,
+          uri: uri,
+        }
+
+        // if there's any attributes with an undefined namespace,
+        // then fail on them now.
+        if (prefix && prefix !== 'xmlns' && !uri) {
+          strictFail(
+            parser,
+            'Unbound namespace prefix: ' + JSON.stringify(prefix)
+          )
+          a.uri = prefix
+        }
+        parser.tag.attributes[name] = a
+        emitNode(parser, 'onattribute', a)
+      }
+      parser.attribList.length = 0
+    }
+
+    parser.tag.isSelfClosing = !!selfClosing
+
+    // process the tag
+    parser.sawRoot = true
+    parser.tags.push(parser.tag)
+    emitNode(parser, 'onopentag', parser.tag)
+    if (!selfClosing) {
+      // special case for <script> in non-strict mode.
+      if (!parser.noscript && parser.tagName.toLowerCase() === 'script') {
+        parser.state = S.SCRIPT
+      } else {
+        parser.state = S.TEXT
+      }
+      parser.tag = null
+      parser.tagName = ''
+    }
+    parser.attribName = parser.attribValue = ''
+    parser.attribList.length = 0
+  }
+
+  function closeTag(parser) {
+    if (!parser.tagName) {
+      strictFail(parser, 'Weird empty close tag.')
+      parser.textNode += '</>'
+      parser.state = S.TEXT
+      return
+    }
+
+    if (parser.script) {
+      if (parser.tagName !== 'script') {
+        parser.script += '</' + parser.tagName + '>'
+        parser.tagName = ''
+        parser.state = S.SCRIPT
+        return
+      }
+      emitNode(parser, 'onscript', parser.script)
+      parser.script = ''
+    }
+
+    // first make sure that the closing tag actually exists.
+    // <a><b></c></b></a> will close everything, otherwise.
+    var t = parser.tags.length
+    var tagName = parser.tagName
+    if (!parser.strict) {
+      tagName = tagName[parser.looseCase]()
+    }
+    var closeTo = tagName
+    while (t--) {
+      var close = parser.tags[t]
+      if (close.name !== closeTo) {
+        // fail the first time in strict mode
+        strictFail(parser, 'Unexpected close tag')
+      } else {
+        break
+      }
+    }
+
+    // didn't find it.  we already failed for strict, so just abort.
+    if (t < 0) {
+      strictFail(parser, 'Unmatched closing tag: ' + parser.tagName)
+      parser.textNode += '</' + parser.tagName + '>'
+      parser.state = S.TEXT
+      return
+    }
+    parser.tagName = tagName
+    var s = parser.tags.length
+    while (s-- > t) {
+      var tag = (parser.tag = parser.tags.pop())
+      parser.tagName = parser.tag.name
+      emitNode(parser, 'onclosetag', parser.tagName)
+
+      var x = {}
+      for (var i in tag.ns) {
+        x[i] = tag.ns[i]
+      }
+
+      var parent = parser.tags[parser.tags.length - 1] || parser
+      if (parser.opt.xmlns && tag.ns !== parent.ns) {
+        // remove namespace bindings introduced by tag
+        Object.keys(tag.ns).forEach(function (p) {
+          var n = tag.ns[p]
+          emitNode(parser, 'onclosenamespace', { prefix: p, uri: n })
+        })
+      }
+    }
+    if (t === 0) parser.closedRoot = true
+    parser.tagName = parser.attribValue = parser.attribName = ''
+    parser.attribList.length = 0
+    parser.state = S.TEXT
+  }
+
+  function parseEntity(parser) {
+    var entity = parser.entity
+    var entityLC = entity.toLowerCase()
+    var num
+    var numStr = ''
+
+    if (parser.ENTITIES[entity]) {
+      return parser.ENTITIES[entity]
+    }
+    if (parser.ENTITIES[entityLC]) {
+      return parser.ENTITIES[entityLC]
+    }
+    entity = entityLC
+    if (entity.charAt(0) === '#') {
+      if (entity.charAt(1) === 'x') {
+        entity = entity.slice(2)
+        num = parseInt(entity, 16)
+        numStr = num.toString(16)
+      } else {
+        entity = entity.slice(1)
+        num = parseInt(entity, 10)
+        numStr = num.toString(10)
+      }
+    }
+    entity = entity.replace(/^0+/, '')
+    if (
+      isNaN(num) ||
+      numStr.toLowerCase() !== entity ||
+      num < 0 ||
+      num > 0x10ffff ||
+      !isXmlChar(num)
+    ) {
+      strictFail(parser, 'Invalid character entity')
+      return '&' + parser.entity + ';'
+    }
+
+    return String.fromCodePoint(num)
+  }
+
+  // Returns true if `num` is a code point that matches the XML `Char`
+  // production, false otherwise. Character references that resolve to a
+  // character outside this range (e.g. surrogates or restricted control
+  // characters) are not well-formed.
+  // https://www.w3.org/TR/REC-xml/#NT-Char
+  // https://www.w3.org/TR/REC-xml/#wf-Legalchar
+  function isXmlChar(num) {
+    return (
+      num === 0x9 ||
+      num === 0xa ||
+      num === 0xd ||
+      (num >= 0x20 && num <= 0xd7ff) ||
+      (num >= 0xe000 && num <= 0xfffd) ||
+      (num >= 0x10000 && num <= 0x10ffff)
+    )
+  }
+
+  function beginWhiteSpace(parser, c) {
+    if (c === '<') {
+      parser.state = S.OPEN_WAKA
+      parser.startTagPosition = parser.position
+    } else if (!isWhitespace(c)) {
+      // have to process this as a text node.
+      // weird, but happens.
+      strictFail(parser, 'Non-whitespace before first tag.')
+      parser.textNode = c
+      parser.state = S.TEXT
+    }
+  }
+
+  function charAt(chunk, i) {
+    var result = ''
+    if (i < chunk.length) {
+      result = chunk.charAt(i)
+    }
+    return result
+  }
+
+  function write(chunk) {
+    var parser = this
+    if (this.error) {
+      throw this.error
+    }
+    if (parser.closed) {
+      return error(
+        parser,
+        'Cannot write after close. Assign an onready handler.'
+      )
+    }
+    if (chunk === null) {
+      return end(parser)
+    }
+    if (typeof chunk === 'object') {
+      chunk = chunk.toString()
+    }
+    var i = 0
+    var c = ''
+    while (true) {
+      c = charAt(chunk, i++)
+      parser.c = c
+
+      if (!c) {
+        break
+      }
+
+      if (parser.trackPosition) {
+        parser.position++
+        if (c === '\n') {
+          parser.line++
+          parser.column = 0
+        } else {
+          parser.column++
+        }
+      }
+
+      switch (parser.state) {
+        case S.BEGIN:
+          parser.state = S.BEGIN_WHITESPACE
+          if (c === '\uFEFF') {
+            continue
+          }
+          beginWhiteSpace(parser, c)
+          continue
+
+        case S.BEGIN_WHITESPACE:
+          beginWhiteSpace(parser, c)
+          continue
+
+        case S.TEXT:
+          if (parser.sawRoot && !parser.closedRoot) {
+            var starti = i - 1
+            while (c && c !== '<' && c !== '&') {
+              c = charAt(chunk, i++)
+              if (c && parser.trackPosition) {
+                parser.position++
+                if (c === '\n') {
+                  parser.line++
+                  parser.column = 0
+                } else {
+                  parser.column++
+                }
+              }
+            }
+            parser.textNode += chunk.substring(starti, i - 1)
+          }
+          if (
+            c === '<' &&
+            !(parser.sawRoot && parser.closedRoot && !parser.strict)
+          ) {
+            parser.state = S.OPEN_WAKA
+            parser.startTagPosition = parser.position
+          } else {
+            if (
+              !isWhitespace(c) &&
+              (!parser.sawRoot || parser.closedRoot)
+            ) {
+              strictFail(parser, 'Text data outside of root node.')
+            }
+            if (c === '&') {
+              parser.state = S.TEXT_ENTITY
+            } else {
+              parser.textNode += c
+            }
+          }
+          continue
+
+        case S.SCRIPT:
+          // only non-strict
+          if (c === '<') {
+            parser.state = S.SCRIPT_ENDING
+          } else {
+            parser.script += c
+          }
+          continue
+
+        case S.SCRIPT_ENDING:
+          if (c === '/') {
+            parser.state = S.CLOSE_TAG
+          } else {
+            parser.script += '<' + c
+            parser.state = S.SCRIPT
+          }
+          continue
+
+        case S.OPEN_WAKA:
+          // either a /, ?, !, or text is coming next.
+          if (c === '!') {
+            parser.state = S.SGML_DECL
+            parser.sgmlDecl = ''
+          } else if (isWhitespace(c)) {
+            // wait for it...
+          } else if (isMatch(nameStart, c)) {
+            parser.state = S.OPEN_TAG
+            parser.tagName = c
+          } else if (c === '/') {
+            parser.state = S.CLOSE_TAG
+            parser.tagName = ''
+          } else if (c === '?') {
+            parser.state = S.PROC_INST
+            parser.procInstName = parser.procInstBody = ''
+          } else {
+            strictFail(parser, 'Unencoded <')
+            // if there was some whitespace, then add that in.
+            if (parser.startTagPosition + 1 < parser.position) {
+              var pad = parser.position - parser.startTagPosition
+              c = new Array(pad).join(' ') + c
+            }
+            parser.textNode += '<' + c
+            parser.state = S.TEXT
+          }
+          continue
+
+        case S.SGML_DECL:
+          if (parser.sgmlDecl + c === '--') {
+            parser.state = S.COMMENT
+            parser.comment = ''
+            parser.sgmlDecl = ''
+            continue
+          }
+
+          if (
+            parser.doctype &&
+            parser.doctype !== true &&
+            parser.sgmlDecl
+          ) {
+            parser.state = S.DOCTYPE_DTD
+            parser.doctype += '<!' + parser.sgmlDecl + c
+            parser.sgmlDecl = ''
+          } else if (CDATAre.test(parser.sgmlDecl + c)) {
+            emitNode(parser, 'onopencdata')
+            parser.state = S.CDATA
+            parser.sgmlDecl = ''
+            parser.cdata = ''
+          } else if (DOCTYPEre.test(parser.sgmlDecl + c)) {
+            parser.state = S.DOCTYPE
+            if (parser.doctype || parser.sawRoot) {
+              strictFail(
+                parser,
+                'Inappropriately located doctype declaration'
+              )
+            }
+            parser.doctype = ''
+            parser.sgmlDecl = ''
+          } else if (c === '>') {
+            emitNode(parser, 'onsgmldeclaration', parser.sgmlDecl)
+            parser.sgmlDecl = ''
+            parser.state = S.TEXT
+          } else if (isQuote(c)) {
+            parser.state = S.SGML_DECL_QUOTED
+            parser.sgmlDecl += c
+          } else {
+            parser.sgmlDecl += c
+          }
+          continue
+
+        case S.SGML_DECL_QUOTED:
+          if (c === parser.q) {
+            parser.state = S.SGML_DECL
+            parser.q = ''
+          }
+          parser.sgmlDecl += c
+          continue
+
+        case S.DOCTYPE:
+          if (c === '>') {
+            parser.state = S.TEXT
+            emitNode(parser, 'ondoctype', parser.doctype)
+            parser.doctype = true // just remember that we saw it.
+          } else {
+            parser.doctype += c
+            if (c === '[') {
+              parser.state = S.DOCTYPE_DTD
+            } else if (isQuote(c)) {
+              parser.state = S.DOCTYPE_QUOTED
+              parser.q = c
+            }
+          }
+          continue
+
+        case S.DOCTYPE_QUOTED:
+          parser.doctype += c
+          if (c === parser.q) {
+            parser.q = ''
+            parser.state = S.DOCTYPE
+          }
+          continue
+
+        case S.DOCTYPE_DTD:
+          if (c === ']') {
+            parser.doctype += c
+            parser.state = S.DOCTYPE
+          } else if (c === '<') {
+            parser.state = S.OPEN_WAKA
+            parser.startTagPosition = parser.position
+          } else if (isQuote(c)) {
+            parser.doctype += c
+            parser.state = S.DOCTYPE_DTD_QUOTED
+            parser.q = c
+          } else {
+            parser.doctype += c
+          }
+          continue
+
+        case S.DOCTYPE_DTD_QUOTED:
+          parser.doctype += c
+          if (c === parser.q) {
+            parser.state = S.DOCTYPE_DTD
+            parser.q = ''
+          }
+          continue
+
+        case S.COMMENT:
+          if (c === '-') {
+            parser.state = S.COMMENT_ENDING
+          } else {
+            parser.comment += c
+          }
+          continue
+
+        case S.COMMENT_ENDING:
+          if (c === '-') {
+            parser.state = S.COMMENT_ENDED
+            parser.comment = textopts(parser.opt, parser.comment)
+            if (parser.comment) {
+              emitNode(parser, 'oncomment', parser.comment)
+            }
+            parser.comment = ''
+          } else {
+            parser.comment += '-' + c
+            parser.state = S.COMMENT
+          }
+          continue
+
+        case S.COMMENT_ENDED:
+          if (c !== '>') {
+            strictFail(parser, 'Malformed comment')
+            // allow <!-- blah -- bloo --> in non-strict mode,
+            // which is a comment of " blah -- bloo "
+            parser.comment += '--' + c
+            parser.state = S.COMMENT
+          } else if (parser.doctype && parser.doctype !== true) {
+            parser.state = S.DOCTYPE_DTD
+          } else {
+            parser.state = S.TEXT
+          }
+          continue
+
+        case S.CDATA:
+          var starti = i - 1
+          while (c && c !== ']') {
+            c = charAt(chunk, i++)
+            if (c && parser.trackPosition) {
+              parser.position++
+              if (c === '\n') {
+                parser.line++
+                parser.column = 0
+              } else {
+                parser.column++
+              }
+            }
+          }
+          parser.cdata += chunk.substring(starti, i - 1)
+          if (c === ']') {
+            parser.state = S.CDATA_ENDING
+          }
+          continue
+
+        case S.CDATA_ENDING:
+          if (c === ']') {
+            parser.state = S.CDATA_ENDING_2
+          } else {
+            parser.cdata += ']' + c
+            parser.state = S.CDATA
+          }
+          continue
+
+        case S.CDATA_ENDING_2:
+          if (c === '>') {
+            if (parser.cdata) {
+              emitNode(parser, 'oncdata', parser.cdata)
+            }
+            emitNode(parser, 'onclosecdata')
+            parser.cdata = ''
+            parser.state = S.TEXT
+          } else if (c === ']') {
+            parser.cdata += ']'
+          } else {
+            parser.cdata += ']]' + c
+            parser.state = S.CDATA
+          }
+          continue
+
+        case S.PROC_INST:
+          if (c === '?') {
+            parser.state = S.PROC_INST_ENDING
+          } else if (isWhitespace(c)) {
+            parser.state = S.PROC_INST_BODY
+          } else {
+            parser.procInstName += c
+          }
+          continue
+
+        case S.PROC_INST_BODY:
+          if (!parser.procInstBody && isWhitespace(c)) {
+            continue
+          } else if (c === '?') {
+            parser.state = S.PROC_INST_ENDING
+          } else {
+            parser.procInstBody += c
+          }
+          continue
+
+        case S.PROC_INST_ENDING:
+          if (c === '>') {
+            const procInstEndData = {
+              name: parser.procInstName,
+              body: parser.procInstBody,
+            }
+            validateXmlDeclarationEncoding(parser, procInstEndData)
+            emitNode(parser, 'onprocessinginstruction', procInstEndData)
+            parser.procInstName = parser.procInstBody = ''
+            parser.state = S.TEXT
+          } else {
+            parser.procInstBody += '?' + c
+            parser.state = S.PROC_INST_BODY
+          }
+          continue
+
+        case S.OPEN_TAG:
+          if (isMatch(nameBody, c)) {
+            parser.tagName += c
+          } else {
+            newTag(parser)
+            if (c === '>') {
+              openTag(parser)
+            } else if (c === '/') {
+              parser.state = S.OPEN_TAG_SLASH
+            } else {
+              if (!isWhitespace(c)) {
+                strictFail(parser, 'Invalid character in tag name')
+              }
+              parser.state = S.ATTRIB
+            }
+          }
+          continue
+
+        case S.OPEN_TAG_SLASH:
+          if (c === '>') {
+            openTag(parser, true)
+            closeTag(parser)
+          } else {
+            strictFail(
+              parser,
+              'Forward-slash in opening tag not followed by >'
+            )
+            parser.state = S.ATTRIB
+          }
+          continue
+
+        case S.ATTRIB:
+          // haven't read the attribute name yet.
+          if (isWhitespace(c)) {
+            continue
+          } else if (c === '>') {
+            openTag(parser)
+          } else if (c === '/') {
+            parser.state = S.OPEN_TAG_SLASH
+          } else if (isMatch(nameStart, c)) {
+            parser.attribName = c
+            parser.attribValue = ''
+            parser.state = S.ATTRIB_NAME
+          } else {
+            strictFail(parser, 'Invalid attribute name')
+          }
+          continue
+
+        case S.ATTRIB_NAME:
+          if (c === '=') {
+            parser.state = S.ATTRIB_VALUE
+          } else if (c === '>') {
+            strictFail(parser, 'Attribute without value')
+            parser.attribValue = parser.attribName
+            attrib(parser)
+            openTag(parser)
+          } else if (isWhitespace(c)) {
+            parser.state = S.ATTRIB_NAME_SAW_WHITE
+          } else if (isMatch(nameBody, c)) {
+            parser.attribName += c
+          } else {
+            strictFail(parser, 'Invalid attribute name')
+          }
+          continue
+
+        case S.ATTRIB_NAME_SAW_WHITE:
+          if (c === '=') {
+            parser.state = S.ATTRIB_VALUE
+          } else if (isWhitespace(c)) {
+            continue
+          } else {
+            strictFail(parser, 'Attribute without value')
+            parser.tag.attributes[parser.attribName] = ''
+            parser.attribValue = ''
+            emitNode(parser, 'onattribute', {
+              name: parser.attribName,
+              value: '',
+            })
+            parser.attribName = ''
+            if (c === '>') {
+              openTag(parser)
+            } else if (isMatch(nameStart, c)) {
+              parser.attribName = c
+              parser.state = S.ATTRIB_NAME
+            } else {
+              strictFail(parser, 'Invalid attribute name')
+              parser.state = S.ATTRIB
+            }
+          }
+          continue
+
+        case S.ATTRIB_VALUE:
+          if (isWhitespace(c)) {
+            continue
+          } else if (isQuote(c)) {
+            parser.q = c
+            parser.state = S.ATTRIB_VALUE_QUOTED
+          } else {
+            if (!parser.opt.unquotedAttributeValues) {
+              error(parser, 'Unquoted attribute value')
+            }
+            parser.state = S.ATTRIB_VALUE_UNQUOTED
+            parser.attribValue = c
+          }
+          continue
+
+        case S.ATTRIB_VALUE_QUOTED:
+          if (c !== parser.q) {
+            if (c === '&') {
+              parser.state = S.ATTRIB_VALUE_ENTITY_Q
+            } else {
+              parser.attribValue += c
+            }
+            continue
+          }
+          attrib(parser)
+          parser.q = ''
+          parser.state = S.ATTRIB_VALUE_CLOSED
+          continue
+
+        case S.ATTRIB_VALUE_CLOSED:
+          if (isWhitespace(c)) {
+            parser.state = S.ATTRIB
+          } else if (c === '>') {
+            openTag(parser)
+          } else if (c === '/') {
+            parser.state = S.OPEN_TAG_SLASH
+          } else if (isMatch(nameStart, c)) {
+            strictFail(parser, 'No whitespace between attributes')
+            parser.attribName = c
+            parser.attribValue = ''
+            parser.state = S.ATTRIB_NAME
+          } else {
+            strictFail(parser, 'Invalid attribute name')
+          }
+          continue
+
+        case S.ATTRIB_VALUE_UNQUOTED:
+          if (!isAttribEnd(c)) {
+            if (c === '&') {
+              parser.state = S.ATTRIB_VALUE_ENTITY_U
+            } else {
+              parser.attribValue += c
+            }
+            continue
+          }
+          attrib(parser)
+          if (c === '>') {
+            openTag(parser)
+          } else {
+            parser.state = S.ATTRIB
+          }
+          continue
+
+        case S.CLOSE_TAG:
+          if (!parser.tagName) {
+            if (isWhitespace(c)) {
+              continue
+            } else if (notMatch(nameStart, c)) {
+              if (parser.script) {
+                parser.script += '</' + c
+                parser.state = S.SCRIPT
+              } else {
+                strictFail(parser, 'Invalid tagname in closing tag.')
+              }
+            } else {
+              parser.tagName = c
+            }
+          } else if (c === '>') {
+            closeTag(parser)
+          } else if (isMatch(nameBody, c)) {
+            parser.tagName += c
+          } else if (parser.script) {
+            parser.script += '</' + parser.tagName + c
+            parser.tagName = ''
+            parser.state = S.SCRIPT
+          } else {
+            if (!isWhitespace(c)) {
+              strictFail(parser, 'Invalid tagname in closing tag')
+            }
+            parser.state = S.CLOSE_TAG_SAW_WHITE
+          }
+          continue
+
+        case S.CLOSE_TAG_SAW_WHITE:
+          if (isWhitespace(c)) {
+            continue
+          }
+          if (c === '>') {
+            closeTag(parser)
+          } else {
+            strictFail(parser, 'Invalid characters in closing tag')
+          }
+          continue
+
+        case S.TEXT_ENTITY:
+        case S.ATTRIB_VALUE_ENTITY_Q:
+        case S.ATTRIB_VALUE_ENTITY_U:
+          var returnState
+          var buffer
+          switch (parser.state) {
+            case S.TEXT_ENTITY:
+              returnState = S.TEXT
+              buffer = 'textNode'
+              break
+
+            case S.ATTRIB_VALUE_ENTITY_Q:
+              returnState = S.ATTRIB_VALUE_QUOTED
+              buffer = 'attribValue'
+              break
+
+            case S.ATTRIB_VALUE_ENTITY_U:
+              returnState = S.ATTRIB_VALUE_UNQUOTED
+              buffer = 'attribValue'
+              break
+          }
+
+          if (c === ';') {
+            var parsedEntity = parseEntity(parser)
+            if (
+              parser.opt.unparsedEntities &&
+              !Object.values(sax.XML_ENTITIES).includes(parsedEntity)
+            ) {
+              if ((parser.entityCount += 1) > parser.opt.maxEntityCount) {
+                error(
+                  parser,
+                  'Parsed entity count exceeds max entity count'
+                )
+              }
+
+              if ((parser.entityDepth += 1) > parser.opt.maxEntityDepth) {
+                error(
+                  parser,
+                  'Parsed entity depth exceeds max entity depth'
+                )
+              }
+
+              parser.entity = ''
+              parser.state = returnState
+              parser.write(parsedEntity)
+              parser.entityDepth -= 1
+            } else {
+              parser[buffer] += parsedEntity
+              parser.entity = ''
+              parser.state = returnState
+            }
+          } else if (
+            isMatch(parser.entity.length ? entityBody : entityStart, c)
+          ) {
+            parser.entity += c
+          } else {
+            strictFail(parser, 'Invalid character in entity name')
+            parser[buffer] += '&' + parser.entity + c
+            parser.entity = ''
+            parser.state = returnState
+          }
+
+          continue
+
+        default: /* istanbul ignore next */ {
+          throw new Error(parser, 'Unknown state: ' + parser.state)
+        }
+      }
+    } // while
+
+    if (parser.position >= parser.bufferCheckPosition) {
+      checkBufferLength(parser)
+    }
+    return parser
+  }
+
+  /*! http://mths.be/fromcodepoint v0.1.0 by @mathias */
+  /* istanbul ignore next */
+  if (!String.fromCodePoint) {
+    ;(function () {
+      var stringFromCharCode = String.fromCharCode
+      var floor = Math.floor
+      var fromCodePoint = function () {
+        var MAX_SIZE = 0x4000
+        var codeUnits = []
+        var highSurrogate
+        var lowSurrogate
+        var index = -1
+        var length = arguments.length
+        if (!length) {
+          return ''
+        }
+        var result = ''
+        while (++index < length) {
+          var codePoint = Number(arguments[index])
+          if (
+            !isFinite(codePoint) || // `NaN`, `+Infinity`, or `-Infinity`
+            codePoint < 0 || // not a valid Unicode code point
+            codePoint > 0x10ffff || // not a valid Unicode code point
+            floor(codePoint) !== codePoint // not an integer
+          ) {
+            throw RangeError('Invalid code point: ' + codePoint)
+          }
+          if (codePoint <= 0xffff) {
+            // BMP code point
+            codeUnits.push(codePoint)
+          } else {
+            // Astral code point; split in surrogate halves
+            // http://mathiasbynens.be/notes/javascript-encoding#surrogate-formulae
+            codePoint -= 0x10000
+            highSurrogate = (codePoint >> 10) + 0xd800
+            lowSurrogate = (codePoint % 0x400) + 0xdc00
+            codeUnits.push(highSurrogate, lowSurrogate)
+          }
+          if (index + 1 === length || codeUnits.length > MAX_SIZE) {
+            result += stringFromCharCode.apply(null, codeUnits)
+            codeUnits.length = 0
+          }
+        }
+        return result
+      }
+      /* istanbul ignore next */
+      if (Object.defineProperty) {
+        Object.defineProperty(String, 'fromCodePoint', {
+          value: fromCodePoint,
+          configurable: true,
+          writable: true,
+        })
+      } else {
+        String.fromCodePoint = fromCodePoint
+      }
+    })()
+  }
+})(typeof exports === 'undefined' ? (this.sax = {}) : exports)
+</script>
+<script>
+{
+const DOW=['dom','seg','ter','qua','qui','sex','sáb'];
+const DOWL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const CODES={T:'Trabalho',F:'Folga',FA:'Falta',AT:'Atestado',FE:'Feriado',FER:'Férias',LM:'Licença-maternidade',AF:'Afastado (INSS)'};
+const KEYS={T:'t',F:'f',FA:'a',AT:'s',FE:'e',FER:'r',LM:'l',AF:'i'};
+const ABS=['FER','LM','AF'];
+const ANCHOR=new Date(2026,10,30);
+const KEY='escala5x2_v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const br=d=>pad(d.getDate())+'/'+pad(d.getMonth()+1);
+const mon=d=>add(d,-((d.getDay()+6)%7));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const hm=h=>{const t=Math.round(h*60);return Math.floor(t/60)+'h'+(t%60?pad(t%60):'')};
+const clock=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const toMin=s=>{const [a,b]=(s||'07:00').split(':').map(Number);return a*60+b};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function nacionais(y){const f=[['01-01','Confraternização Universal'],['04-21','Tiradentes'],['05-01','Dia do Trabalho'],['09-07','Independência do Brasil'],['10-12','Nossa Senhora Aparecida'],['11-02','Finados'],['11-15','Proclamação da República'],['11-20','Consciência Negra'],['12-25','Natal']].map(([md,n])=>({data:y+'-'+md,nome:n}));f.push({data:dk(add(easter(y),-2)),nome:'Sexta-feira Santa'});return f.sort((a,b)=>a.data<b.data?-1:1)}
+function teto(d){const k=dk(d);return k<'2026-12-16'?44:k<'2027-12-16'?42:40}
+const shiftFields=[['entrada','Entrada da manhã'],['almoco','Saída para almoço'],['retorno','Retorno do almoço'],['saida','Saída do dia']];
+function shiftFor(e,d){
+  const ref=dk(d).slice(0,7),key=Object.keys(e.turnos||{}).filter(k=>k<=ref).sort().pop();
+  if(key)return e.turnos[key];
+  const entrada=e.entrada||'07:00',almoco=e.almoco||'11:00',intervalo=Number(e.almocoMin)||60;
+  return {entrada,almoco,retorno:clock(toMin(almoco)+intervalo),saida:clock(toMin(entrada)+Math.round(teto(d)*12)+intervalo)};
+}
+function shiftMinutes(t){return toMin(t.almoco)-toMin(t.entrada)+toMin(t.saida)-toMin(t.retorno)}
+function horasDia(e,f,d){return f.carga==='parcial'?Number(f.horasDia||5):shiftMinutes(shiftFor(e,d))/60}
+
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function reconcile(before,mine,theirs){
+ const index=a=>new Map(a.map(e=>[e.id,e])),base=index(before),local=index(mine),remote=index(theirs);
+ for(const id of new Set([...base.keys(),...local.keys()])){
+  const b=base.get(id),l=local.get(id),r=remote.get(id);
+  if(same(l,b))continue;
+  if(!same(b,r)&&!same(l,r))throw Error('Outra pessoa alterou esta empresa. Os dados mais recentes serão carregados. Confira e refaça a sua última alteração.');
+  if(l)remote.set(id,l);else remote.delete(id);
+ }
+ return [...remote.values()];
+}
+let S={atual:null,mes:dk(new Date()).slice(0,7),dica:true,empresas:[]},hist=[],tab='escala',focusIdx=null,toastT;
+let confirmed=[],revision=0,busy=null,editing=false,ready=false;
+const gate=$('#onlineGate');
+function gateText(message){gate.hidden=false;$('#onlineMessage').textContent=message;}
+function adopt(companies){
+ S.empresas=structuredClone(companies);confirmed=structuredClone(companies);
+ if(!companies.some(c=>c.id===S.atual))S.atual=companies[0]?.id||null;
+}
+async function service(method,body){
+ const r=await fetch('/api/escala',{method,cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+ if(r.status===401||r.redirected){location.assign('/');throw Error('Entre novamente.');}
+ if(r.status===409)return null;
+ if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||'Não foi possível conectar ao escritório.');
+ return r.json();
+}
+async function startOnline(){
+ try{const r=await service('GET');revision=r.version;adopt(r.empresas);$('#officeAccount').textContent=r.account;ready=true;hist=[];editing=false;render();gate.hidden=true;$('#saveLbl').textContent='Conectado ao escritório';}
+ catch(err){gateText(err.message);$('#onlineReload').hidden=false;}
+}
+function save(){
+ editing=false;if(!ready||busy||same(S.empresas,confirmed))return;
+ const before=confirmed,mine=structuredClone(S.empresas);gateText('Salvando no escritório…');$('#onlineReload').hidden=true;
+ busy=(async()=>{
+  try{
+   let payload=mine,version=revision;
+   for(let n=0;n<4;n++){
+    const r=await service('PUT',{version,empresas:payload});
+    if(r){revision=r.version;adopt(payload);if(!same(mine,payload))hist=[];$('#saveLbl').textContent='Salvo no escritório às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});render();return true;}
+    const latest=await service('GET');version=latest.version;payload=reconcile(before,mine,latest.empresas);
+   }
+   throw Error('Há outras edições em andamento. Confira os dados e tente novamente.');
+  }catch(err){hist=[];alert('Alteração sem confirmação. '+err.message);ready=false;await startOnline();return false;}
+  finally{busy=null;if(ready)gate.hidden=true;}
+ })();
+}
+async function refreshOnline(){
+ if(!ready||busy||editing||document.hidden||document.querySelector('dialog[open],#layer > *'))return;
+ const seen=revision;
+ try{const r=await service('GET');if(ready&&!busy&&!editing&&revision===seen&&r.version>revision&&!document.querySelector('dialog[open],#layer > *')){adopt(r.empresas);revision=r.version;hist=[];render();$('#saveLbl').textContent='Atualizado pela equipe';}}catch{$('#saveLbl').textContent='Sem conexão com o escritório';}
+}
+document.addEventListener('input',ev=>{if(ev.target.closest('#eForm,#hForm'))editing=true;});
+document.querySelector('.tabs').addEventListener('click',()=>editing=false);
+window.addEventListener('beforeunload',ev=>{if(busy){ev.preventDefault();ev.returnValue='';}});
+window.addEventListener('pageshow',ev=>{if(ev.persisted)location.reload();});
+window.addEventListener('focus',refreshOnline);setInterval(refreshOnline,12000);
+
+const emp=()=>S.empresas.find(e=>e.id===S.atual)||S.empresas[0];
+function commit(){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()}
+function undo(){if(!hist.length)return;S=JSON.parse(hist.pop());save();render();toast('Alteração desfeita')}
+function toast(msg,withUndo){if(busy){busy.then(ok=>{if(ok)toast(msg,withUndo)});return;}clearTimeout(toastT);$('#toastL').innerHTML='<div class="toast" role="status"><span>'+esc(msg)+'</span>'+(withUndo?'<button id="tUndo">Desfazer</button>':'')+'</div>';if(withUndo)$('#tUndo').onclick=()=>{undo();$('#toastL').innerHTML=''};toastT=setTimeout(()=>$('#toastL').innerHTML='',5000)}
+
+const holCache={};
+function holName(e,d){const y=d.getFullYear(),k=e.id+y+JSON.stringify(e.feriados);if(!holCache[k]){const m={};for(const h of nacionais(y))m[h.data]=h.nome;for(const h of e.feriados)m[h.data]=h.nome;holCache[k]=m}return holCache[k][dk(d)]}
+function absOf(f,k){for(const a of f.ausencias||[])if(a.ini&&k>=a.ini&&(!a.fim||k<=a.fim))return a;return null}
+function base(e,f,d){
+  const w=d.getDay();let folga=false;
+  if(f.modo==='fixa')folga=(f.fixas||[]).includes(w);
+  else if(w===0)folga=true;
+  else if(!e.abreSabado)folga=w===6;
+  else{const wk=Math.round((mon(d)-ANCHOR)/864e5/7),p=((wk%2)+2)%2,sat=(f.modo==='A')===(p===0);folga=sat?w===6:w===1}
+  return folga?'F':holName(e,d)?'FE':'T';
+}
+function code(e,f,d){const k=dk(d),man=e.ajustes[f.id+'|'+k];if(man)return man;const a=absOf(f,k);if(a)return a.tipo;return base(e,f,d)}
+const works=c=>c==='T'||c==='FA'||c==='AT';
+function curto(n){const w=n.split(' ').filter(x=>x&&!/^(de|da|do|das|dos|e)$/i.test(x));if(w.length<=2)return w.join(' ');const t=w[0]+' '+w[1]+' '+w[w.length-1];return t.length<=24?t:w[0]+' '+w[w.length-1]}
+function nick(e,f){const a=f.nome.split(' ');return e.func.filter(x=>x.nome.split(' ')[0]===a[0]).length>1?a.slice(0,a[1]&&a[1].length<=3?3:2).join(' '):a[0]}
+function monthDays(){const [y,m]=S.mes.split('-').map(Number);const n=new Date(y,m,0).getDate();return Array.from({length:n},(_,i)=>new Date(y,m-1,i+1))}
+function horario(e,f,d){const t=shiftFor(e,d);if(f.carga==='parcial')return t.entrada+' às '+clock(toMin(t.entrada)+Math.round(horasDia(e,f,d)*60));return t.entrada+' às '+t.almoco+' e '+t.retorno+' às '+t.saida}
+
+function checks(e,days){
+  const R={folgas:[],horas:[],seguidos:[],setor:[]},warn=new Set(),zero={};
+  const first=days[0],last=days[days.length-1];
+  for(const f of e.func){
+    for(let w=mon(first);w<=last;w=add(w,7)){
+      const wd=Array.from({length:7},(_,i)=>add(w,i)),cs=wd.map(d=>code(e,f,d));
+      if(cs.some(c=>ABS.includes(c)))continue;
+      const nF=cs.filter(c=>c==='F').length,h=wd.reduce((s,d,i)=>s+(works(cs[i])?horasDia(e,f,d):0),0),lim=teto(add(w,6));
+      const per=br(w)+' a '+br(add(w,6)),cells=wd.map(d=>f.id+'|'+dk(d));
+      if(nF<2){R.folgas.push({t:nick(e,f)+': '+nF+' folga'+(nF===1?'':'s')+' na semana de '+per,cells});cells.forEach(c=>warn.add(c))}
+      if(teto(w)===lim&&h>lim+0.01)R.horas.push({t:nick(e,f)+': '+hm(h)+' na semana de '+per,cells});
+    }
+    let run=0;for(let d=add(first,-7);d<=last;d=add(d,1)){run=works(code(e,f,d))?run+1:0;if(run===7&&d>=first){const cells=Array.from({length:7},(_,i)=>f.id+'|'+dk(add(d,-i)));R.seguidos.push({t:nick(e,f)+': 7 dias seguidos até '+br(d),cells});warn.add(f.id+'|'+dk(d))}}
+  }
+  const setores=[...new Set(e.func.map(f=>f.setor||'Sem setor'))];
+  for(const d of days){
+    const w=d.getDay();if(w===0||(w===6&&!e.abreSabado)||holName(e,d))continue;
+    for(const s of setores){if(!e.func.some(f=>(f.setor||'Sem setor')===s&&code(e,f,d)==='T')){R.setor.push({t:s+' vazio: '+DOWL[w]+', '+br(d),cells:[],day:dk(d)});(zero[dk(d)]=zero[dk(d)]||[]).push(s)}}
+  }
+  const n=R.folgas.length+R.horas.length+R.seguidos.length+R.setor.length;
+  return {R,n,warn,zero};
+}
+
+function render(){
+  const empty=S.empresas.length===0;
+  $('#noCompany').hidden=!empty;for(const sel of ['.head','.tabs','main'])$(sel).hidden=empty;
+  if(empty){renderSide();return;}
+  const e=emp(),[y,m]=S.mes.split('-').map(Number);
+  $('#mesLbl').textContent=cap(MES[m-1])+' de '+y;
+  $('#title').textContent=tab==='escala'?cap(MES[m-1])+' de '+y:({func:'Funcionários',pay:'Salários',hol:'Feriados',emp:'Dados da empresa',regras:'Regras da lei'})[tab];
+  $('#cntF').textContent=e.func.length;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  ['escala','func','pay','hol','emp','regras'].forEach(t=>$('#v-'+t).hidden=t!==tab);
+  $('#csvBtn').hidden=$('#printBtn').hidden=tab!=='escala';
+  $('.month').style.visibility=tab==='escala'||tab==='hol'||tab==='pay'||tab==='emp'?'visible':'hidden';
+  renderSide();
+  if(tab==='escala')renderEscala(e);if(tab==='func')renderFunc(e);if(tab==='pay')renderPay(e);if(tab==='hol')renderHol(e);if(tab==='emp')renderEmp(e);
+  const sub={escala:'Escala de '+MES[m-1]+' de '+y,func:e.func.length+' funcionários cadastrados',hol:'Feriados nacionais, estaduais e municipais',emp:'Horários e funcionamento',regras:'Fim da escala 6x1'}[tab];
+  $('#subtitle').textContent=e.nome;
+}
+
+function renderSide(){
+  const days=monthDays();
+  $('#clients').innerHTML=S.empresas.filter(c=>norm(c.nome).includes(norm($('#clientSearch').value))).map(x=>{const n=checks(x,days).n;return '<button class="cl" data-emp="'+esc(x.id)+'" aria-current="'+(x.id===S.atual)+'"><b>'+esc(x.nome)+'</b><small>'+x.func.length+' funcionário'+(x.func.length===1?'':'s')+'</small><span class="badge '+(n?'bad':'good')+'" title="'+(n?n+' pontos para conferir':'Tudo certo')+'">'+(n||'&#10003;')+'</span></button>'}).join('');
+  $('#mobEmp').innerHTML=S.empresas.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===S.atual?' selected':'')+'>'+esc(x.nome)+'</option>').join('');
+}
+
+function renderEscala(e){
+  $('#tip').hidden=!S.dica;
+  const days=monthDays(),C=checks(e,days),hoje=dk(new Date());
+  const fora=e.func.filter(f=>days.some(d=>ABS.includes(code(e,f,d)))).length,fi=e.func.find(f=>f.carga!=='parcial');
+  const weekly=d=>shiftMinutes(shiftFor(e,d))*5/60,t0=weekly(days[0]),t1=weekly(days[days.length-1]),chg=days.find(d=>weekly(d)!==t0);
+  $('#kpis').innerHTML=
+    '<div class="kpi"><small>Equipe na escala</small><b class="num">'+(e.func.length-fora)+'</b><span>de '+e.func.length+' cadastrados</span></div>'+
+    '<div class="kpi"><small>Férias, licença ou afastados</small><b class="num">'+fora+'</b><span>'+(fora?'aparecem riscados na grade':'ninguém fora este mês')+'</span></div>'+
+    '<div class="kpi"><small>Jornada semanal</small><b class="num">'+(chg?hm(t0)+' &rarr; '+hm(t1):hm(t1))+'</b><span>'+(chg?'muda em '+br(chg)+', '+hm(t1/5)+' por dia':hm(t1/5)+' por dia, '+(fi?horario(e,fi,days[0]):''))+'</span></div>';
+  if(!e.func.length){$('#grid').innerHTML='<tbody><tr><td><div class="empty"><h3>Nenhum funcionário ainda</h3><p>Cadastre a equipe deste cliente para a escala aparecer.</p><button class="btn pri" id="emptyAdd">+ Adicionar funcionário</button></div></td></tr></tbody>';$('#emptyAdd').onclick=()=>openDrawer(e);$('#check').innerHTML='';$('#legend').innerHTML='';return}
+  const focus=focusIdx!==null?flatIssues(C)[focusIdx]:null,hlCells=new Set(focus?focus.cells:[]),hlDay=focus&&focus.day;
+  const th=days.map(d=>{const w=d.getDay(),hol=holName(e,d),k=dk(d);return '<th class="'+[(w===0||w===6)?'we':'',hol?'hol':'',k===hoje?'today':'',w===1?'sep':''].join(' ')+'" title="'+esc(hol?hol:cap(DOWL[w])+', '+br(d))+'"><span class="d num">'+pad(d.getDate())+'</span><span class="w">'+DOW[w][0].toUpperCase()+'</span></th>'}).join('');
+  let h='<colgroup><col style="width:236px">'+days.map(()=>'<col>').join('')+'<col style="width:52px"><col style="width:66px"></colgroup><thead><tr><th class="nm">Equipe</th>'+th+'<th class="tot first" title="Dias trabalhados">Dias</th><th class="tot">Horas</th></tr></thead><tbody>';
+  $('#grid').style.minWidth=(236+118+days.length*23)+'px';
+  const groups={};e.func.forEach(f=>(groups[f.setor||'Sem setor']=groups[f.setor||'Sem setor']||[]).push(f));
+  for(const [g,list] of Object.entries(groups)){
+    h+='<tr class="grp"><td class="nm">'+esc(g)+'</td><td colspan="'+(days.length+2)+'"></td></tr>';
+    for(const f of list){
+      let nT=0,nF=0,hrs=0;const cs=days.map(d=>code(e,f,d));
+      
+      h+='<tr><td class="nm" title="'+esc(f.nome)+'"><div class="person"><span class="av '+esc(f.modo)+'" title="'+(f.modo==='fixa'?'Folgas fixas':'Turma '+esc(f.modo))+'">'+(f.modo==='fixa'?'Fx':esc(f.modo))+'</span><div><b>'+esc(curto(f.nome))+'</b><small>'+esc(f.cargo||'')+(f.carga==='parcial'?' · '+esc(f.horasDia)+'h/dia':'')+'</small></div></div></td>';
+      days.forEach((d,i)=>{const c=cs[i],k=dk(d),key=f.id+'|'+k,man=!!e.ajustes[key],w=d.getDay();
+        if(c==='T'){nT++;hrs+=horasDia(e,f,d)}if(c==='F')nF++;
+        let cls='c '+c;let detail=CODES[c];
+        if(ABS.includes(c)){cls+=' ab';const a=absOf(f,k);if(a)detail+=a.fim?' até '+br(pd(a.fim)):', sem data de volta';}
+        if(man)cls+=' man';if(C.warn.has(key))cls+=' warn';if(hlCells.has(key))cls+=' hl';
+        h+='<td class="'+((w===0||w===6)?'we':'')+(w===1?' sep':'')+'"><button class="'+cls+'" data-f="'+esc(f.id)+'" data-d="'+k+'" title="'+esc(detail)+'" aria-label="'+esc(nick(e,f)+', '+DOWL[w]+' '+br(d)+': '+detail)+'"><i>'+c+'</i></button></td>'});
+      h+='<td class="tot first num">'+nT+'</td><td class="tot num">'+hm(hrs)+'</td></tr>';
+    }
+  }
+  h+='<tr class="cov"><td class="nm">Trabalhando no dia</td>'+days.map(d=>{const z=C.zero[dk(d)],n=e.func.filter(f=>code(e,f,d)==='T').length,w=d.getDay();return '<td class="num '+(z?'zero ':'')+(hlDay===dk(d)?'hlc ':'')+(w===1?'sep':'')+'" title="'+esc(z?'Sem ninguém em: '+z.join(', '):n+' pessoas')+'">'+n+'</td>'}).join('')+'<td class="tot first" colspan="2"></td></tr></tbody>';
+  $('#grid').innerHTML=h;
+  $('#legend').innerHTML=Object.entries(CODES).map(([k,v])=>'<span><span class="c '+k+(ABS.includes(k)?' ab s e':'')+'"><i>'+k+'</i></span>'+v+'</span>').join('')+'<span><span class="c man"><i></i></span>Trocado à mão</span>';
+  renderCheck(C);
+}
+
+const RULES=[['folgas','2 folgas por semana'],['horas','Limite de horas'],['seguidos','Sem 7 dias seguidos'],['setor','Setores cobertos']];
+function flatIssues(C){return RULES.flatMap(([k])=>C.R[k])}
+function renderCheck(C){
+  let idx=0;const all=[];
+  RULES.forEach(([k,t])=>C.R[k].forEach(x=>all.push({...x,rule:t,i:idx++})));
+  const expanded=$('#check details')?.open||false;
+  $('#check').className='check'+(C.n?'':' allok');
+  $('#check').innerHTML='<div class="top"><div><h2>'+(C.n?'Conferência: '+C.n+' ponto'+(C.n>1?'s':'')+' para ajustar':'Tudo certo neste mês')+'</h2><p>'+(C.n?'Clique num aviso para ver na grade onde está.':'A escala respeita as regras. Pode imprimir.')+'</p></div><div class="pills">'+RULES.map(([k,t])=>{const n=C.R[k].length;return '<span class="pill '+(n?'no':'ok')+'"><span class="ic">'+(n||'&#10003;')+'</span>'+t+'</span>'}).join('')+'</div></div>'+(all.length?'<div class="issues">'+all.map(x=>'<button data-iss="'+x.i+'" aria-pressed="'+(focusIdx===x.i)+'">'+esc(x.t)+'</button>').join('')+'</div>':'');
+  const check=$('#check'), head=check.querySelector('h2'), details=document.createElement('details'), summary=document.createElement('summary');
+  details.open=expanded;summary.textContent=head.textContent;head.remove();details.append(summary,...Array.from(check.children));check.append(details);
+
+}
+$('#check').addEventListener('click',ev=>{const b=ev.target.closest('[data-iss]');if(!b)return;const i=Number(b.dataset.iss);focusIdx=focusIdx===i?null:i;render();const el=document.querySelector('.c.hl')||document.querySelector('td.hlc');if(el)el.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
+
+function closeLayer(){$('#layer').innerHTML=''}
+function pop(btn){
+  const e=emp(),f=e.func.find(x=>x.id===btn.dataset.f),d=pd(btn.dataset.d),k=f.id+'|'+btn.dataset.d,cur=code(e,f,d),man=!!e.ajustes[k],r=btn.getBoundingClientRect();
+  const lft=Math.max(8,Math.min(innerWidth-338,r.left+r.width/2-165)),tp=r.bottom+330>innerHeight?Math.max(8,r.top-330):r.bottom+6;
+  $('#layer').innerHTML='<div class="pop" style="left:'+lft+'px;top:'+tp+'px" role="dialog" aria-label="Trocar dia"><h4>'+esc(nick(e,f))+'</h4><p>'+cap(DOWL[d.getDay()])+', '+br(d)+(man?' · trocado à mão':' · automático')+'</p><div class="opts">'+Object.keys(CODES).map(c=>'<button class="o'+(c===cur?' cur':'')+'" data-set="'+c+'"><span class="c '+c+(ABS.includes(c)?' ab s e':'')+'"><i>'+c+'</i></span>'+CODES[c]+'</button>').join('')+(man?'<button class="o auto" data-set="">Voltar ao automático</button>':'')+'</div></div>';
+  const apply=v=>{commit();if(v)e.ajustes[k]=v;else delete e.ajustes[k];closeLayer();save();render();toast(v?CODES[v]+' para '+nick(e,f)+' em '+br(d):'Dia voltou ao automático',true)};
+  const p=$('#layer .pop');p.addEventListener('click',ev=>{const b=ev.target.closest('[data-set]');if(b)apply(b.dataset.set)});
+  p.onkeydown=ev=>{const c=Object.keys(KEYS).find(x=>KEYS[x]===ev.key.toLowerCase());if(c){ev.preventDefault();apply(c)}};
+  p.querySelector('.cur,.o').focus();
+}
+$('#grid').addEventListener('click',ev=>{const b=ev.target.closest('button.c');if(b){ev.stopPropagation();pop(b)}});
+document.addEventListener('click',ev=>{if($('#layer .pop')&&!ev.target.closest('.pop'))closeLayer()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeLayer();if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'&&!ev.target.matches('input'))undo()});
+function ask(msg,ok,yes){$('#layer').innerHTML='<div class="modal"><div role="alertdialog"><p>'+esc(msg)+'</p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="mNo">Cancelar</button><button class="btn pri" id="mYes">'+esc(yes||'Confirmar')+'</button></div></div></div>';$('#mNo').onclick=closeLayer;$('#mYes').onclick=()=>{closeLayer();ok()};(yes==='Excluir empresa'?$('#mNo'):$('#mYes')).focus()}
+
+function strip(e,f){const s=mon(monthDays()[0]);return '<span class="strip" aria-hidden="true">'+Array.from({length:14},(_,i)=>{const d=add(s,i);return '<i class="'+(base(e,f,d)==='F'?'f':'')+(i===7?' gap':'')+'"></i>'}).join('')+'</span>'}
+function renderFunc(e){
+  $('#funcEmp').textContent=e.nome.split(' ').slice(0,2).join(' ');
+  const q=($('#q').value||'').toLowerCase(),hoje=dk(new Date());
+  const list=e.func.filter(f=>(f.nome+' '+f.cargo+' '+f.setor).toLowerCase().includes(q));
+  $('#funcTbl').innerHTML='<thead><tr><th>Funcionário</th><th>Setor</th><th>Folgas (2 semanas)</th><th>Jornada</th><th>Situação</th><th></th></tr></thead><tbody>'+list.map(f=>{const a=(f.ausencias||[]).find(x=>x.ini<=hoje&&(!x.fim||x.fim>=hoje))||(f.ausencias||[]).find(x=>x.ini>hoje);
+    const sit=a?'<span class="chip away">'+esc(CODES[a.tipo].split(' (')[0])+(a.ini>hoje?' a partir de '+br(pd(a.ini)):a.fim?' até '+br(pd(a.fim)):'')+'</span>':'<span class="chip ok">Ativo</span>';
+    return '<tr><td><div class="person"><span class="av '+esc(f.modo)+'">'+esc((f.nome[0]||'').toUpperCase())+'</span><div><b>'+esc(f.nome)+'</b><small>'+esc(f.cargo||'Sem cargo')+'</small></div></div></td><td class="st">'+esc(f.setor||'')+'</td><td class="nw"><span style="display:inline-flex;gap:10px;align-items:center">'+strip(e,f)+'<span style="font-size:13px;color:var(--mute)">'+(f.modo==='fixa'?'Fixas':'Turma '+esc(f.modo))+'</span></span></td><td class="nw">'+(f.carga==='parcial'?esc(f.horasDia)+'h por dia':'Dia todo')+'</td><td>'+sit+'</td><td class="act"><button class="btn ghost" data-ed="'+esc(f.id)+'">Editar</button></td></tr>'}).join('')+'</tbody>';
+  if(!list.length)$('#funcTbl').innerHTML='<tbody><tr><td><div class="empty"><h3>'+(q?'Ninguém com esse nome':'Nenhum funcionário ainda')+'</h3><p>'+(q?'Confira a busca.':'Clique em "Adicionar funcionário" para começar.')+'</p></div></td></tr></tbody>';
+}
+$('#q').oninput=()=>renderFunc(emp());
+$('#funcTbl').addEventListener('click',ev=>{const b=ev.target.closest('[data-ed]');if(b){const e=emp();openDrawer(e,e.func.find(f=>f.id===b.dataset.ed))}});
+$('#addFunc').onclick=()=>openDrawer(emp());
+
+function openDrawer(e,f){
+  const isNew=!f;f=f||{nome:'',cargo:'',setor:'',modo:'A',fixas:[6,0],carga:'integral',horasDia:5,ausencias:[]};
+  const setores=[...new Set(e.func.map(x=>x.setor).filter(Boolean))];
+  const absRow=a=>'<div class="absr"><label class="fl">Tipo<select class="in" data-k="tipo">'+ABS.map(t=>'<option value="'+t+'"'+(a.tipo===t?' selected':'')+'>'+CODES[t]+'</option>').join('')+'</select></label><label class="fl">De<input type="date" data-k="ini" value="'+esc(a.ini||'')+'"></label><label class="fl">Até<input type="date" data-k="fim" value="'+esc(a.fim||'')+'"></label><button type="button" class="btn ghost dang" data-rm aria-label="Tirar período">Tirar</button></div>';
+  const tOpt=(v,t,s)=>'<label class="opt"><input type="radio" name="modo" value="'+v+'"'+(f.modo===v?' checked':'')+'><div><b>'+t+'</b><span>'+s+'</span></div><span data-prev="'+v+'"></span></label>';
+  $('#layer').innerHTML='<div class="drawer"><form id="dForm"><div style="display:flex;justify-content:space-between;align-items:center"><h2>'+(isNew?'Novo funcionário':'Editar funcionário')+'</h2><button type="button" class="btn ghost" id="dX" aria-label="Fechar">Fechar</button></div>'+
+  '<label class="fl">Nome completo<input type="text" id="fNome" required value="'+esc(f.nome)+'"></label>'+
+  '<div class="f2"><label class="fl">Cargo<input type="text" id="fCargo" value="'+esc(f.cargo)+'"></label><label class="fl">Setor<input type="text" id="fSetor" list="setL" value="'+esc(f.setor)+'"><span class="h">Serve para avisar se um setor fica vazio</span><datalist id="setL">'+setores.map(s=>'<option value="'+esc(s)+'">').join('')+'</datalist></label></div>'+
+  '<div><b style="font-size:14px">Folgas</b><div class="turmas" style="margin-top:6px">'+tOpt('A','Turma A','Domingo sempre. A outra folga reveza: uma semana sábado, outra segunda.')+tOpt('B','Turma B','O inverso da Turma A. Uma turma cobre a outra.')+tOpt('fixa','Folgas fixas','Sempre os mesmos dois dias.')+'</div>'+
+  '<div class="days" id="fFix"'+(f.modo==='fixa'?'':' hidden')+'>'+[1,2,3,4,5,6,0].map(w=>'<label><input type="checkbox" value="'+w+'"'+((f.fixas||[]).includes(w)?' checked':'')+'>'+cap(DOWL[w])+'</label>').join('')+'</div></div>'+
+  '<div class="seg"><label class="opt"><input type="radio" name="carga" value="integral"'+(f.carga!=='parcial'?' checked':'')+'><div><b>Dia todo</b><span>Usa os dois períodos do cadastro da empresa</span></div></label><label class="opt"><input type="radio" name="carga" value="parcial"'+(f.carga==='parcial'?' checked':'')+'><div><b>Meio período</b><span>Horas fixas por dia</span></div></label></div>'+
+  '<label class="fl" id="fHdW"'+(f.carga==='parcial'?'':' hidden')+'>Horas por dia<input type="number" id="fHd" min="1" max="8" step="0.5" value="'+esc(f.horasDia)+'"></label>'+
+  '<div><b style="font-size:14px">Férias, licenças e afastamentos</b><div class="h" style="font-size:13px;color:var(--mute)">Deixe o "até" vazio se ainda não tem data de volta.</div><div id="fAbs" style="display:grid;gap:8px;margin-top:10px">'+(f.ausencias||[]).map(absRow).join('')+'</div><button type="button" class="btn" id="fAddAbs" style="margin-top:10px">+ Adicionar período</button></div>'+
+  '<div class="dfoot"><button class="btn pri">'+(isNew?'Adicionar':'Salvar')+'</button><button type="button" class="btn" id="dCancel">Cancelar</button>'+(isNew?'':'<button type="button" class="btn ghost dang" id="dDel" style="margin-left:auto">Remover</button>')+'</div></form></div>';
+  const prev=()=>{const tmp={...f,modo:'',fixas:[...document.querySelectorAll('#fFix input:checked')].map(i=>Number(i.value))};document.querySelectorAll('[data-prev]').forEach(s=>{tmp.modo=s.dataset.prev;s.innerHTML=strip(e,tmp)})};prev();
+  const dr=$('#layer .drawer'),fm=$('#dForm');
+  dr.addEventListener('click',ev=>{if(ev.target===dr)closeLayer()});
+  $('#dX').onclick=$('#dCancel').onclick=closeLayer;
+  fm.addEventListener('change',ev=>{if(ev.target.name==='modo')$('#fFix').hidden=ev.target.value!=='fixa';if(ev.target.name==='carga')$('#fHdW').hidden=ev.target.value!=='parcial';prev()});
+  $('#fAddAbs').onclick=()=>$('#fAbs').insertAdjacentHTML('beforeend',absRow({tipo:'FER'}));
+  $('#fAbs').onclick=ev=>{if(ev.target.closest('[data-rm]'))ev.target.closest('.absr').remove()};
+  if($('#dDel'))$('#dDel').onclick=()=>ask('Remover '+f.nome+' deste cliente?',()=>{commit();e.func=e.func.filter(x=>x.id!==f.id);save();render();toast(f.nome.split(' ')[0]+' removido',true)},'Remover');
+  fm.addEventListener('submit',ev=>{ev.preventDefault();
+    const fixas=[...document.querySelectorAll('#fFix input:checked')].map(i=>Number(i.value));
+    const aus=[...document.querySelectorAll('#fAbs .absr')].map(r=>({tipo:r.querySelector('[data-k=tipo]').value,ini:r.querySelector('[data-k=ini]').value,fim:r.querySelector('[data-k=fim]').value})).filter(a=>a.ini);
+    const data={nome:$('#fNome').value.trim(),cargo:$('#fCargo').value.trim(),setor:$('#fSetor').value.trim(),modo:fm.modo.value,fixas:fixas.length?fixas:[6,0],carga:fm.carga.value,horasDia:Number($('#fHd').value)||5,ausencias:aus};
+    if(!data.nome)return;commit();
+    if(isNew)e.func.push({id:uid(),...data});else Object.assign(e.func.find(x=>x.id===f.id),data);
+    closeLayer();save();render();toast(isNew?data.nome.split(' ')[0]+' adicionado':'Alterações salvas',true)});
+  $('#fNome').focus();
+}
+
+function renderHol(e){
+  const y=Number(S.mes.slice(0,4));$('#holYear').textContent=y;
+  const all=[...nacionais(y).map(h=>({...h,nac:1})),...e.feriados.filter(h=>h.data.startsWith(String(y)))].sort((a,b)=>a.data<b.data?-1:1);
+  $('#holTbl').innerHTML='<thead><tr><th>Data</th><th>Feriado</th><th>Tipo</th><th></th></tr></thead><tbody>'+all.map(h=>{const d=pd(h.data);return '<tr><td class="num" style="white-space:nowrap"><b>'+br(d)+'</b> <span style="color:var(--mute)">'+DOW[d.getDay()]+'</span></td><td>'+esc(h.nome)+'</td><td><span class="chip'+(h.nac?'':' ok')+'">'+(h.nac?'Nacional':'Local')+'</span></td><td class="act">'+(h.nac?'':'<button class="btn ghost dang" data-hd="'+esc(h.data)+'">Remover</button>')+'</td></tr>'}).join('')+'</tbody>';
+}
+$('#hForm').addEventListener('submit',ev=>{ev.preventDefault();const e=emp(),d=$('#hData').value,n=$('#hNome').value.trim();if(!d||!n)return;commit();e.feriados=e.feriados.filter(h=>h.data!==d).concat({data:d,nome:n});$('#hNome').value='';save();render();toast('Feriado de '+br(pd(d))+' adicionado',true)});
+$('#holTbl').addEventListener('click',ev=>{const b=ev.target.closest('[data-hd]');if(!b)return;const e=emp();commit();e.feriados=e.feriados.filter(h=>h.data!==b.dataset.hd);save();render();toast('Feriado removido',true)});
+
+function deleteCompany(id){
+  if(!S.empresas.some(e=>e.id===id))return;
+  const empresas=S.empresas.filter(e=>e.id!==id);
+  const next={...S,empresas,atual:empresas[0]?.id||null};
+
+  commit();S=next;tab='escala';focusIdx=null;save();render();toast('Empresa excluída',true);
+}
+function renderEmp(e){
+  const t=shiftFor(e,pd(S.mes+'-01'));
+  $('#eForm').innerHTML='<label class="fl">Nome do cliente<input type="text" id="eNome" value="'+esc(e.nome)+'"></label>'+
+  '<div><b style="font-size:14px">A empresa abre no sábado?</b><div class="seg" style="margin-top:6px"><label class="opt"><input type="radio" name="sab" value="1"'+(e.abreSabado?' checked':'')+'><div><b>Sim</b><span>As folgas revezam entre sábado e segunda, e uma turma cobre a outra.</span></div></label><label class="opt"><input type="radio" name="sab" value="0"'+(e.abreSabado?'':' checked')+'><div><b>Não</b><span>Todo mundo folga sábado e domingo.</span></div></label></div></div>'+
+  '<div><b>Horário de quem trabalha o dia inteiro</b><div class="f2" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px">'+shiftFields.map(([key,label])=>'<label class="fl">'+label+'<input type="time" required name="'+key+'" value="'+esc(t[key])+'"></label>').join('')+'</div><p id="shiftSummary" aria-live="polite"></p><small>Alterações de horário valem a partir de '+esc(S.mes.split('-').reverse().join('/'))+'.</small></div>'+
+  '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri">Salvar</button>'+'</div>';
+  const form=$('#eForm');form.oninput=()=>checkShift(form);checkShift(form);
+  $('#eDel').onclick=()=>ask('Excluir a empresa “'+e.nome+'”? Os funcionários, escalas e salários cadastrados para ela serão removidos.',()=>deleteCompany(e.id),'Excluir empresa');
+}
+function checkShift(form){
+ const t={},minutes=[];
+ for(const [k,label] of shiftFields){
+  const input=form.elements[k];t[k]=input.value;const m=toMin(input.value);
+  input.setCustomValidity(input.value&&minutes.length&&m<=minutes[minutes.length-1] ? label+' deve ser depois do horário anterior.' : '');
+  minutes.push(m);
+ }
+ const msg=$('#shiftSummary');msg.textContent=shiftFields.every(([k])=>form.elements[k].validity.valid)?'Trabalho por dia: '+hm(shiftMinutes(t)/60)+' · Intervalo: '+hm((toMin(t.retorno)-toMin(t.almoco))/60):'Confira a ordem dos quatro horários.';
+ return t;
+}
+$('#eForm').addEventListener('submit',ev=>{
+ ev.preventDefault();const form=ev.target,e=emp(),t=checkShift(form);if(!form.reportValidity())return;
+ const previous=shiftFor(e,pd(S.mes+'-01'));
+ commit();e.nome=$('#eNome').value.trim()||e.nome;e.abreSabado=form.sab.value==='1';
+ if(shiftFields.some(([k])=>previous[k]!==t[k])){e.turnos=e.turnos||{};e.turnos[S.mes]=t;}
+ save();render();toast('Dados salvos',true);
+});
+
+const dlCap=null;
+function dl(name,text,type){if(dlCap){dlCap.save({filename:name,data:text}).catch(()=>toast('O arquivo não foi salvo.'));return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,' ').trim();
+$('#bkpBtn').onclick=()=>{dl('Seu Cícero - Cópia '+dk(new Date())+'.json',JSON.stringify(S,null,1),'application/json');toast('Cópia baixada. Guarde numa pasta segura.')};
+$('#restFile').onchange=async ev=>{const file=ev.target.files[0];ev.target.value='';if(!file)return;try{const d=JSON.parse(await file.text());if(!Array.isArray(d.empresas)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(d.mes))throw 0;ask('Restaurar a cópia "'+file.name+'"? O que está na tela agora será trocado por ela.',()=>{commit();S=d;save();render();toast('Cópia restaurada',true)},'Restaurar')}catch(e){toast('Esse arquivo não é uma cópia deste programa.')}};
+$('#csvBtn').onclick=()=>{const e=emp(),days=monthDays(),rows=[['Funcionário','Cargo','Setor',...days.map(d=>br(d)+' '+DOW[d.getDay()]),'Dias','Folgas']];for(const f of e.func){const cs=days.map(d=>code(e,f,d));rows.push([f.nome,f.cargo,f.setor,...cs,cs.filter(c=>c==='T').length,cs.filter(c=>c==='F').length])}rows.push([]);rows.push(['Legenda',...Object.entries(CODES).map(([k,v])=>k+' = '+v)]);dl('Escala '+slug(e.nome)+' '+S.mes+'.csv','﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv');toast('Arquivo para o Excel baixado')};
+$('#printBtn').onclick=()=>{focusIdx=null;render();setTimeout(()=>{try{window.print()}catch(e){toast('A impressão não abriu aqui. Abra o arquivo no Chrome do computador.')}},60)};
+
+$('#clients').addEventListener('click',ev=>{const b=ev.target.closest('[data-emp]');if(b){S.atual=b.dataset.emp;focusIdx=null;save();render()}});
+$('#mobEmp').onchange=ev=>{S.atual=ev.target.value;focusIdx=null;save();render()};
+$('#addEmp').onclick=newClient;
+$('#clientSearch').oninput=renderSide;
+const shift=n=>{const [y,m]=S.mes.split('-').map(Number),d=new Date(y,m-1+n,1);S.mes=d.getFullYear()+'-'+pad(d.getMonth()+1);focusIdx=null;save();render()};
+$('#prevM').onclick=()=>shift(-1);$('#nextM').onclick=()=>shift(1);
+document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(b){tab=b.dataset.t;closeLayer();render()}});
+$('#startCompany').onclick=()=>$('#addEmp').click();
+$('#tipX').onclick=()=>{S.dica=false;save();render()};
+
+function moneyInput(text){let s=String(text??'').trim().replace(/^R\$\s*/, '');if(!s)return 0;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return /^\d+(?:\.\d{1,2})?$/.test(s)&&Number(s)>0?Number(s):0;}
+const norm = value => String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const columns={
+ salario:['salario base','salario contratual','salario mensal','salario nominal'],nome:['nome','nome completo','funcionario','nome do funcionario','nome funcionario','colaborador','nome do colaborador','empregado','nome do empregado','trabalhador','nome do trabalhador'],
+ cargo:['cargo','funcao','descricao do cargo','cargo funcao'], setor:['setor','departamento','centro de custo','secao','lotacao'], turma:['turma','grupo de escala'],empresa:['empresa','razao social','nome da empresa','empregador'],horas:['horas por dia','horas dia','jornada diaria']
+};
+function field(value){const n=norm(value);return Object.keys(columns).find(k=>columns[k].includes(n));}
+function validName(value){const n=norm(value);return value.length<=120&&!/\d|[:;@=<>]/u.test(value)&&/^[\p{L}][\p{L}\p{M}\s.'’\-]+$/u.test(value)&&n.split(' ').length>=2&&!/^(nome|total|base de|salario|resumo|folha de|liquido|pessoas trabalhando|cadastro de|funcionarios|inss|fgts|valor|desconto|provento|adicional|ferias|gratificacao|horas extras|empresario pro labore)\b/.test(n);}
+function member(row,map){
+ const val=k=>String(row[map[k]]??'').trim();const nome=val('nome');if(!validName(nome))return null;
+ const t=norm(val('turma'));const h=Number(val('horas').replace(',','.'));
+ return {nome,salario:moneyInput(val('salario')),cargo:val('cargo'),setor:val('setor'),empresa:val('empresa'),modo:['a','t1','turma a'].includes(t)?'A':['b','t2','turma b'].includes(t)?'B':'',horas:h>0&&h<=8?h:0};
+}
+function tableData(rows){
+ for(let i=0;i<rows.length;i++){
+  const map={};rows[i].forEach((v,j)=>{let k=field(v);if(k&&map[k]==null)map[k]=j});
+  if(map.nome!=null){const list=[];for(const row of rows.slice(i+1)){const person=member(row,map);if(person)list.push(person);}return list;}
+ }return [];
+}
+async function inflateData(bytes,format,max){const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format)).getReader(),chunks=[];let length=0;
+ while(true){let {done,value}=await reader.read();if(done)break;length+=value.length;if(length>max){await reader.cancel();throw Error('O arquivo é grande demais. Exporte apenas a lista de funcionários.');}chunks.push(value);}
+ return new Uint8Array(await new Blob(chunks).arrayBuffer());
+}
+function zipReader(bytes){
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true),decoder=new TextDecoder();
+ let end=bytes.length-22;while(end>=Math.max(0,bytes.length-65557)&&u32(end)!==0x06054b50)end--;if(end<0||u32(end)!==0x06054b50)throw Error('Este arquivo não é uma pasta de trabalho XLSX válida.');
+ const files=new Map();let pos=u32(end+16);for(let i=0;i<u16(end+10);i++){
+  if(u32(pos)!==0x02014b50)throw Error('Estrutura XLSX inválida.');
+  const size=u32(pos+20),offset=u32(pos+42),len=u16(pos+28),name=decoder.decode(bytes.subarray(pos+46,pos+46+len));
+  files.set(name,{size,offset,method:u16(pos+10),raw:u32(pos+24)});pos+=46+len+u16(pos+30)+u16(pos+32);
+ }
+ return async path=>{const f=files.get(path);if(!f)return '';if(f.raw>24000000)throw Error('Planilha muito extensa. Exporte a aba de funcionários em um arquivo separado.');
+  const off=f.offset+30+u16(f.offset+26)+u16(f.offset+28),data=bytes.subarray(off,off+f.size);
+  if(f.method!==0&&f.method!==8)throw Error('Compactação XLSX não reconhecida.');
+  return decoder.decode(f.method===8?await inflateData(data,'deflate-raw',24000000):data);};
+}
+function parseTags(xml,open,chars,close){
+ const p=sax.parser(true);p.onopentag=n=>open(n.name.split(':').pop(),n.attributes);p.ontext=p.oncdata=chars;p.onclosetag=n=>close(n.split(':').pop());p.write(xml).close();
+}
+async function readExcel(bytes){
+ const read=zipReader(bytes),paths={},sheets=[];parseTags(await read('xl/_rels/workbook.xml.rels'),(n,a)=>{if(n==='Relationship'&&a.TargetMode!=='External')paths[a.Id]=new URL(a.Target,'https://local/xl/workbook.xml').pathname.slice(1);},()=>{},()=>{});
+ parseTags(await read('xl/workbook.xml'),(n,a)=>{if(n==='sheet'&&paths[a['r:id']]&&a.state!=='veryHidden')sheets.push({label:a.name,path:paths[a['r:id']]});},()=>{},()=>{});
+ const shared=[];let value='',inText=false;parseTags(await read('xl/sharedStrings.xml'),n=>{if(n==='si')value='';if(n==='t')inText=true;},s=>{if(inText)value+=s},n=>{if(n==='si')shared.push(value);if(n==='t')inText=false;});
+ const ordered=sheets.sort((a,b)=>Number(/colabor|funcion|empreg|pessoal/.test(norm(b.label)))-Number(/colabor|funcion|empreg|pessoal/.test(norm(a.label))));
+ async function get(sheet){let rows=[],row,cell,take=false;
+  parseTags(await read(sheet.path),(n,a)=>{if(n==='row')row=[];if(n==='c')cell={type:a.t,ref:a.r,text:''};if(n==='v'||n==='t')take=true;},s=>{if(take&&cell)cell.text+=s;},n=>{if(n==='v'||n==='t')take=false;if(n==='c'&&row&&cell){let col=0;for(const ch of (cell.ref||'').match(/^[A-Z]+/)?.[0]||'')col=col*26+ch.charCodeAt(0)-64;row[col?col-1:row.length]=cell.type==='s'?shared[Number(cell.text)]:cell.text;cell=null;}if(n==='row'&&row){rows.push(row);row=null;}});
+  return tableData(rows);
+ }
+ return {sheets:ordered,get};
+}
+function pdfLines(items){
+ const groups=[];for(const i of items.filter(x=>x.str?.trim()).sort((a,b)=>b.transform[5]-a.transform[5])){
+  const y=i.transform[5];let row=groups[groups.length-1];if(!row||Math.abs(row.y-y)>2.8){row={y,items:[]};groups.push(row);}row.items.push({x:i.transform[4],text:i.str.trim()});}
+ return groups.map(g=>g.items.sort((a,b)=>a.x-b.x));
+}
+function pdfPeople(pages){
+ const result=[];let company='';const names=/^(?:(?:nome\s+(?:do|da)\s+)?(?:empr\.?|empregado|funcion[aá]rio|colaborador|trabalhador)(?:\(a\))?|nome completo|nome)\s*[:–-]\s*(?:\d+\s*[-–:]?\s*)?(.+)/i;
+ for(const page of pages){let current=null,table=null,pending=false,salaryX=null;
+  for(const line of page){const text=line.map(i=>i.text).join(' ').replace(/\s+/g,' ').trim();
+   const c=text.match(/^(?:empresa|empregador|raz[aã]o social)\s*:\s*(?:\d+\s*[-–]\s*)?(.+?)(?=\s+(?:CNPJ|CPF|Compet[eê]ncia)\b|$)/i);if(c){company=c[1].trim();current=null;table=null;pending=false;continue;}
+   if(salaryX!==null&&current){
+    const near=line.filter(a=>/^(?:R\$\s*)?[\d.,]+$/.test(a.text)).sort((a,b)=>Math.abs(a.x-salaryX)-Math.abs(b.x-salaryX))[0];
+    if(near&&Math.abs(near.x-salaryX)<45&&moneyInput(near.text))current.salario=moneyInput(near.text);salaryX=null;
+   }
+   const baseLabel=line.find(a=>field(a.text)==='salario');
+   if(baseLabel&&current&&!line.some(a=>field(a.text)==='nome'))salaryX=baseLabel.x;
+   const amount=text.match(/(?:^|\s)sal[aá]rio(?:[ -]+(?:base|contratual|mensal|nominal))?\s*:\s*(?:R\$\s*)?([0-9.,]+)(?:\s|$)/i);
+   if(amount&&current&&!names.test(text)){current.salario=moneyInput(amount[1]);}
+   const role=text.match(/^(cargo|função|funcao|departamento|setor)\s*:\s*(?:\d+\s*[-–]\s*)?(.+?)(?=\s+(?:CBO|CPF|sal[aá]rio|admiss[aã]o|matr[ií]cula|c[oó]digo)\b|$)/i);
+   if(role&&current){if(!/\d{4}|R\$/.test(role[2]))current[/cargo|fun/i.test(role[1])?'cargo':'setor']=role[2];continue;}
+   const headers=line.map((v,j)=>({k:field(v.text),x:v.x,j}));if(headers.some(h=>h.k==='nome')){
+    table=headers;pending=line.length===1;continue;}
+   const split=text.match(names);let row;
+   if(split){current=null;let name=split[1].split(/\s+(?=(?:CPF|PIS|C\.?B\.?O\.?|cargo|função|salário|admissão|matrícula|departamento|situação|categoria|vínculo|setor)\s*[:\d])/i)[0];row=member([name],{nome:0});}
+   else if(table){const cells=[];for(let i of line){let near=table.reduce((a,b)=>Math.abs(a.x-i.x)<=Math.abs(b.x-i.x)?a:b);cells[near.j]=[cells[near.j],i.text].filter(Boolean).join(' ');}
+    const map=Object.fromEntries(table.filter(h=>h.k).map(h=>[h.k,h.j]));if(cells[map.nome])cells[map.nome]=cells[map.nome].replace(/^\d+\s*[-–]?\s*/,'');row=member(cells,map);if(pending)table=null;}
+   if(row){if(amount)row.salario=moneyInput(amount[1]);const inline=text.match(/\s(?:cargo|função)\s*:\s*(?:\d+\s*[-–]\s*)?(.+?)(?=\s+(?:C\.?B\.?O\.?|salário|admissão|CPF|setor)\b|$)/i);if(inline&&!/\d{4}|R\$/.test(inline[1]))row.cargo=inline[1];current=row;row.empresa=row.empresa||company;result.push(row);}
+   else if(/^(?:c[oó]digo\s+descri|proventos|vencimentos|eventos|base de c[aá]lculo|total)/i.test(text)){table=null;pending=false;}
+  }}
+ return result;
+}
+
+const unpackModule=async id=>{
+ const r=await fetch('/'+id+'.gz');if(!r.ok)throw Error('Falha ao carregar o leitor PDF.');
+ return URL.createObjectURL(new Blob([await inflateData(new Uint8Array(await r.arrayBuffer()),'gzip',10000000)],{type:'text/javascript'}));
+};
+let pdfModule;
+async function readPayroll(file){
+ if(!pdfModule){pdfModule=(async()=>{const [url,worker]=await Promise.all(['pdf-code','pdf-worker'].map(unpackModule));let lib=await import(url);lib.GlobalWorkerOptions.workerSrc=worker;return lib;})().catch(e=>{pdfModule=null;throw e});}
+ const pdf=await pdfModule, task=pdf.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,useSystemFonts:true,disableFontFace:true});
+ try{const doc=await task.promise,pages=[];
+ for(let n=1;n<=doc.numPages;n++){let page=await doc.getPage(n);let content=await page.getTextContent();pages.push(pdfLines(content.items));page.cleanup();}
+ const periods=new Set();
+ for(const page of pages)for(const line of page){
+  const t=line.map(x=>x.text).join(' ');const m=t.match(/(?:compet[eê]ncia|m[eê]s de refer[eê]ncia)\s*[:\-]?\s*(0?[1-9]|1[012])\s*[\/\-]\s*(20\d{2})\b/i);if(m)periods.add(m[2]+'-'+m[1].padStart(2,'0'));}
+ if(periods.size>1)throw Error('O PDF contém mais de uma competência. Exporte o mês de entrada desta empresa.');
+ return {rows:pdfPeople(pages),month:[...periods][0]||''};
+ }finally{await task.destroy();}
+}
+function newClient(){
+ const form=document.createElement('dialog');form.className='intake';form.innerHTML='<form><header><h2>Nova empresa</h2><button type="button" data-close class="btn ghost">Cancelar</button></header><div class="f2"><label class="fl">Nome da empresa<input class="in" name="empresa" required></label><label class="fl">Competência da folha<input class="in" name="mes" type="month" required></label></div><label class="fl">Folha de pagamento ou lista de funcionários<input class="in" type="file" name="file" accept=".pdf,.xlsx"></label><small>PDF com texto selecionável ou Excel (.xlsx). Use o arquivo da empresa que está cadastrando.</small><div data-source></div><p role="status" data-msg></p><div data-preview></div><footer><button type="button" class="btn" data-empty>Cadastrar sem arquivo</button><button class="btn pri" data-submit disabled>Criar empresa com equipe</button></footer></form>';
+ document.body.append(form);form.showModal();const q=s=>form.querySelector(s),f=q('form'),fields=f.elements;fields.mes.value=dk(new Date()).slice(0,7);fields.empresa.focus();let rows=[],source=[],token=0;
+ form.addEventListener('close',()=>form.remove(),{once:true});q('[data-close]').onclick=()=>form.close();
+ const msg=t=>q('[data-msg]').textContent=t;
+ function review(){
+  const group=q('[data-company]')?.value||'';rows=source.filter(r=>!group||r.empresa===group).map(r=>({...r}));const names=new Set();let duplicates=0;
+  q('[data-preview]').innerHTML=rows.length?'<h3>Confira a equipe</h3><small>Marque quem entra na escala. Confira a turma, as horas diárias e o salário-base. Jornada em branco usa o horário integral da empresa.</small><div class="importscroll"><table class="tbl"><thead><tr><th>Incluir</th><th>Funcionário</th><th>Cargo / setor</th><th>Turma</th><th>Horas/dia</th><th>Salário-base (R$)</th></tr></thead><tbody>'+rows.map((r,i)=>{
+   const n=norm(r.nome),dup=names.has(n);names.add(n);if(dup)duplicates++;
+   return '<tr data-row="'+i+'"><td><input type="checkbox" aria-label="Incluir '+esc(r.nome)+'" '+(dup?'':'checked')+'></td><td>'+esc(r.nome)+(dup?'<small>Nome repetido</small>':'')+'</td><td>'+esc(r.cargo||'—')+'<small>'+esc(r.setor)+'</small></td><td><select aria-label="Turma"><option value="A">A</option><option value="B" '+(r.modo==='B'?'selected':'')+'>B</option></select></td><td><input aria-label="Horas por dia" data-hours type="number" min=".1" max="8" step=".1" value="'+(r.horas||'')+'"></td><td><input aria-label="Salário-base" data-salary type="number" min=".01" step=".01" value="'+(r.salario||'')+'"></td></tr>';}).join('')+'</tbody></table></div>':'';
+  msg(rows.length?rows.length+' registro(s) encontrado(s).'+(duplicates?' Nomes repetidos estão desmarcados para conferência.':''):'Nenhum funcionário identificado. Use uma folha com nomes identificados ou Excel com uma coluna Nome, Funcionário ou Colaborador.');
+  q('[data-submit]').disabled=!rows.length;
+ }
+ function groups(records){
+  source=records;let labels=[...new Set(records.map(r=>r.empresa).filter(Boolean))];q('[data-groups]')?.remove();
+  if(labels.length){const node=document.createElement('div');node.dataset.groups='';node.innerHTML='<label class="fl">Empresa identificada no arquivo<select class="in" data-company>'+labels.map(g=>'<option>'+esc(g)+'</option>').join('')+'</select></label>';q('[data-source]').append(node);
+   const pick=()=>{if(!fields.empresa.value.trim()||labels.includes(fields.empresa.value.trim()))fields.empresa.value=q('[data-company]').value;review();};q('[data-company]').onchange=pick;pick();
+  }else review();
+ }
+ fields.file.onchange=async()=>{
+  const seq=++token,file=fields.file.files[0];rows=[];source=[];q('[data-submit]').disabled=true;q('[data-source]').replaceChildren();q('[data-preview]').replaceChildren();if(!file)return;
+  msg('Lendo o arquivo neste computador…');try{
+   if(file.size>50*1024*1024)throw Error('O arquivo excede 50 MB. Use uma folha por empresa.');
+   if(/\.pdf$/i.test(file.name)){let result=await readPayroll(file);if(seq===token&&form.open){if(result.month)fields.mes.value=result.month;groups(result.rows);if(!result.rows.length)msg('O PDF não tem registros identificáveis. PDFs digitalizados precisam de reconhecimento de texto (OCR). Também é possível importar Excel.');}return;}
+   if(!/\.xlsx$/i.test(file.name))throw Error('Escolha um PDF ou um arquivo Excel .xlsx.');
+   const book=await readExcel(new Uint8Array(await file.arrayBuffer()));if(seq!==token||!form.open)return;
+   if(!book.sheets.length)throw Error('Nenhuma aba encontrada no Excel.');
+   q('[data-source]').innerHTML='<label class="fl">Aba do Excel<select class="in" data-sheet>'+book.sheets.map((sh,j)=>'<option value="'+j+'">'+esc(sh.label)+'</option>').join('')+'</select></label>';
+   const selector=q('[data-sheet]');let rev=0;selector.onchange=async()=>{const request=++rev;rows=[];q('[data-submit]').disabled=true;q('[data-preview]').replaceChildren();msg('Lendo a aba…');try{const r=await book.get(book.sheets[Number(selector.value)]);if(request===rev&&seq===token&&form.open)groups(r);}catch(err){if(seq===token&&request===rev)msg('Não foi possível ler a aba. '+err.message);}};await selector.onchange();
+  }catch(err){if(seq===token)msg('Não foi possível ler o arquivo. '+(err.name==='PasswordException'?'Use uma cópia sem senha.':err.message));}
+ };
+ function finish(empty){
+  if(!f.reportValidity())return;const nome=fields.empresa.value.trim(),month=fields.mes.value;if(!nome||S.empresas.some(c=>norm(c.nome)===norm(nome))){msg('Informe um nome de empresa que ainda não esteja cadastrado.');return;}
+  const team=[];
+  if(!empty){for(const tr of form.querySelectorAll('[data-row]')){if(!tr.querySelector('[type=checkbox]').checked)continue;const r=rows[+tr.dataset.row],hours=Number(tr.querySelector('[data-hours]').value),base=Number(tr.querySelector('[data-salary]').value);
+   team.push({id:uid(),nome:r.nome,cargo:r.cargo,setor:r.setor,modo:tr.querySelector('select').value,fixas:[6,0],carga:hours?'parcial':'integral',horasDia:hours||5,ausencias:[],remuneracao:base?{[month]:{base,divisor:0}}:{}});}
+   if(!team.length){msg('Selecione pelo menos um funcionário.');return;}
+  }else if(rows.length&&!confirm('Cadastrar a empresa sem os funcionários da prévia?'))return;
+  const id=uid();commit();S.empresas.push({id,nome,abreSabado:true,entrada:'07:00',almoco:'11:00',almocoMin:60,feriados:[],ajustes:{},func:team,inicio:month});S.mes=month;S.atual=id;
+
+  form.close();$('#clientSearch').value='';tab='emp';focusIdx=null;save();render();toast('Empresa cadastrada com '+team.length+' funcionário(s). Confira os horários.',true);
+ }
+ f.onsubmit=e=>{e.preventDefault();finish(false);};q('[data-empty]').onclick=()=>finish(true);
+}
+
+const reais=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),roundMoney=n=>Math.round((n+Number.EPSILON)*100)/100;
+function payConfig(f,month){
+ const changes=f.remuneracao||{},key=Object.keys(changes).filter(k=>k<=month).sort().pop();
+ return key?changes[key]:{base:0,divisor:0};
+}
+function payInfo(e,f,month,config=payConfig(f,month),entries=(f.lancamentos||{})[month]||[]){
+ const [y,m]=month.split('-').map(Number),faltas=[],extra=[],discounts=[];let planned=0;
+ for(let day=1;day<=new Date(y,m,0).getDate();day++){const d=new Date(y,m-1,day),c=code(e,f,d);
+  if(works(c))planned+=horasDia(e,f,d);if(c==='FA')faltas.push({date:dk(d),minutes:Math.round(horasDia(e,f,d)*60)});}
+ const rate=config.divisor>0?config.base/config.divisor:0;
+ for(const entry of entries){let v=roundMoney(rate*entry.minutes/60*(entry.type==='extra'?1+entry.percent/100:1));(entry.type==='extra'?extra:discounts).push(v);}
+ const sum=a=>roundMoney(a.reduce((x,y)=>x+y,0)),adds=sum(extra),minus=sum(discounts);
+ return {planned,faltas,adds,minus,total:roundMoney(config.base+adds-minus),ready:config.base>0&&(entries.length===0||rate>0)};
+}
+function renderPay(e){
+ const root=$('#payContent'),month=S.mes;if(e.inicio&&month<e.inicio){root.innerHTML='<p>O cadastro desta empresa começa em '+esc(e.inicio.split('-').reverse().join('/'))+'.</p>';return;}
+ root.innerHTML='<h2>Prévia da remuneração</h2><p class="paynote">O salário-base mensal continua nos próximos meses. Extras e descontos entram somente na competência do lançamento. A prévia inclui os valores registrados aqui, antes de tributos e encargos.</p><div class="importscroll"><table class="tbl"><thead><tr><th>Funcionário</th><th>Horas na escala</th><th>Salário-base</th><th>Extras</th><th>Descontos</th><th>Prévia do mês</th><th></th></tr></thead><tbody>'+e.func.map(f=>{
+  const c=payConfig(f,month),p=payInfo(e,f,month);return '<tr><td>'+esc(f.nome)+'</td><td>'+hm(p.planned)+'</td><td>'+(c.base?reais(c.base):'A informar')+'</td><td>'+reais(p.adds)+'</td><td>'+reais(p.minus)+'</td><td><b>'+(p.ready?reais(p.total):'Pendente')+'</b></td><td><button class="btn" data-pay="'+esc(f.id)+'">Editar</button></td></tr>';}).join('')+'</tbody></table></div>';
+ if(!e.func.length)root.insertAdjacentHTML('beforeend','<p>Cadastre a equipe para ver os valores do mês.</p>');
+ root.onclick=ev=>{const b=ev.target.closest('[data-pay]');if(b)editPay(e,e.func.find(f=>f.id===b.dataset.pay));};
+}
+function editPay(e,f){
+ const month=S.mes,c=payConfig(f,month),entries=((f.lancamentos||{})[month]||[]).map(x=>({...x}));const found=payInfo(e,f,month).faltas;
+ const dlg=document.createElement('dialog');dlg.className='intake';dlg.innerHTML='<form><header><div><h2>'+esc(f.nome)+'</h2><small>'+esc(month.split('-').reverse().join('/'))+' · '+esc(e.nome)+'</small></div><button class="btn ghost" type="button" data-cancel>Cancelar</button></header><div class="f2"><label class="fl">Salário-base mensal (R$)<input name="base" class="in" type="number" min=".01" step=".01" required></label><label class="fl">Divisor mensal (horas)<input name="divisor" class="in" type="number" min="1" max="744" step=".01"></label></div><small>O divisor é usado para calcular o valor da hora. Informe o aplicável a este funcionário. O salário e o divisor valem a partir desta competência até o próximo ajuste.</small><h3>Lançamentos do mês</h3><div data-records></div><button class="btn" type="button" data-plus>Adicionar lançamento</button><div data-abs></div><p data-total aria-live="polite"></p><footer><button class="btn pri">Salvar valores</button></footer></form>';
+ document.body.append(dlg);dlg.showModal();dlg.addEventListener('close',()=>dlg.remove(),{once:true});const q=s=>dlg.querySelector(s),form=q('form'),fields=form.elements;
+ fields.base.value=c.base||'';fields.divisor.value=c.divisor||'';q('[data-cancel]').onclick=()=>dlg.close();
+ const [year,mo]=month.split('-').map(Number),end=month+'-'+new Date(year,mo,0).getDate();
+ function show(){
+  q('[data-records]').innerHTML=entries.map((l,i)=>'<div class="payrow" data-entry="'+i+'"><label>Tipo<select data-k="type"><option value="extra">Hora extra</option><option value="falta" '+(l.type==='falta'?'selected':'')+'>Desconto de horas</option></select></label><label>Data<input data-k="date" type="date" min="'+month+'-01" max="'+end+'" required value="'+esc(l.date)+'"></label><label>Duração (h:min)<input data-k="duration" aria-label="Duração em horas e minutos" required pattern="([0-9]|1[0-9]|2[0-3]):[0-5][0-9]|24:00" value="'+Math.floor(l.minutes/60)+':'+pad(l.minutes%60)+'"></label><label>Adicional (%)<input data-k="percent" type="number" min="0" step=".01" '+(l.type==='extra'?'required':'disabled')+' value="'+(l.percent??'')+'"></label><button class="btn" type="button" data-del="'+i+'">Excluir</button></div>').join('');
+  q('[data-abs]').innerHTML=found.length?'<p>Faltas marcadas na escala. Inclua apenas os descontos confirmados.</p>'+found.filter(a=>!entries.some(l=>l.type==='falta'&&l.date===a.date)).map(a=>'<button type="button" class="btn" data-falta="'+a.date+'">Incluir '+br(pd(a.date))+' · '+hm(a.minutes/60)+'</button>').join(' '):'';
+  totals();
+ }
+ function sync(){
+  for(const row of dlg.querySelectorAll('[data-entry]')){const val=k=>row.querySelector('[data-k='+k+']').value,l=entries[+row.dataset.entry];let [h,m]=val('duration').split(':').map(Number);l.type=val('type');l.minutes=(h||0)*60+(m||0);l.percent=val('percent')===''?null:Number(val('percent'));l.date=val('date');}
+ }
+ function totals(){fields.divisor.required=Boolean(entries.length);const p=payInfo(e,f,month,{base:Number(fields.base.value),divisor:Number(fields.divisor.value)},entries);q('[data-total]').textContent='Prévia do mês · '+(p.ready&&entries.every(l=>l.type!=='extra'||l.percent!==null)?reais(p.total):'Preencha os valores para calcular');}
+ form.oninput=ev=>{sync();totals();};
+ form.onchange=ev=>{if(ev.target.dataset.k==='type'){sync();show();}};
+ dlg.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.hasAttribute('data-plus')){sync();entries.push({date:month+'-01',type:'extra',minutes:60,percent:null});show();}
+  if(b.dataset.del!=null){sync();entries.splice(+b.dataset.del,1);show();}
+  if(b.dataset.falta){sync();const a=found.find(x=>x.date===b.dataset.falta);entries.push({date:a.date,type:'falta',minutes:a.minutes,percent:0});show();}};
+ form.onsubmit=ev=>{ev.preventDefault();sync();if(entries.some(l=>l.minutes<=0||l.minutes>1440)){alert('Informe a duração entre 0:01 e 24:00.');return;}
+  commit();f.remuneracao=f.remuneracao||{};f.remuneracao[month]={base:Number(fields.base.value),divisor:Number(fields.divisor.value)};f.lancamentos=f.lancamentos||{};f.lancamentos[month]=entries;
+
+  dlg.close();save();render();toast('Valores salvos',true);};show();
+}
+
+if(S.dica===undefined)S.dica=true;
+$('#onlineReload').onclick=()=>location.reload();startOnline();
+}
+</script>
+<style>@media screen {
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#202124;--mute:#646870;--line:#e4e5e8;--soft:#f6f6f8;--soft2:#ebedf0;--fol:#086cca;--folInk:#fff;--side:#f4f4f6;--sideInk:#202124;--sideMute:#686b73;--ok:#25734f;--okSoft:#eaf5ef;--red:#ac3e32;--redSoft:#fbefec;--hat:#adb6c1;--absBg:#eff1f4}
+body,button,input,select,.pop kbd{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Arial,sans-serif}
+em.s{font:inherit}
+.app{grid-template-columns:218px minmax(0,1fr)}
+aside{border-right:1px solid var(--line);padding:10px 4px}
+.logo{padding:23px 14px 39px;gap:10px}.logo svg{width:35px;height:35px}.logo svg>rect{fill:#25262b}.logo svg g rect[fill]{fill:white}
+.logo b{font-size:19px;letter-spacing:-.8px}.logo small,.cl small{font-size:12px}
+.sh{font-weight:550;font-size:12px;padding:7px 14px}.sh button{color:var(--fol)}
+.cl[aria-current=true],.cl:hover{background:#e6e7ea}.cl b{white-space:normal;font-size:13px;line-height:1.35}.cl{padding:11px;gap:3px 6px}.badge{min-width:21px;height:21px;font-size:11px}.badge.bad{color:#8e382e;background:#f5d9d3}.badge.good{background:#d8eddf;color:#276649}
+.sidefoot{border-top:1px solid var(--line);gap:1px;padding:12px 8px}.sbtn{border:none;font-size:12px;font-weight:500;min-height:34px;cursor:pointer}.sbtn:hover{background:#e9eaec}.saved{font-size:11px;padding:8px}
+.head{padding:36px clamp(18px,3vw,50px) 0;align-items:center;gap:12px}.head h1{font-weight:650;font-size:clamp(27px,3vw,42px);letter-spacing:-.055em}.head .sub{margin-top:6px;font-size:14px}
+.btn,.month,.month button{min-height:35px;height:35px}.btn{border-radius:8px;font-size:13px;padding:5px 13px}.month{border:0;background:var(--soft)}.month button{width:28px}.month span{font-size:12px;min-width:115px}.hctl{gap:7px}
+.tabs{padding:3px;margin:24px clamp(18px,3vw,50px) 0;gap:1px;width:max-content;max-width:calc(100% - 38px);border:0;background:#f1f1f3;border-radius:10px}.tabs button{padding:7px 13px;font-size:13px;border:0;margin:0;border-radius:7px;font-weight:500}.tabs button[aria-selected=true]{background:white;color:#18191a;box-shadow:0 1px 4px #15182522}.tabs .cnt{font-size:11px}
+main{padding:22px clamp(18px,3vw,50px) 36px}
+#v-escala{display:flex;flex-direction:column}.tip{display:block;order:2;background:transparent;padding:12px 0;margin:10px 0;font-size:13px;color:var(--mute)}summary{cursor:pointer}.tip ol{display:block;font-size:14px;margin:12px 0}.tip li{margin:4px 0}
+.kpis{border:0;border-radius:0;background:var(--soft);border-radius:14px;padding:15px 2px;margin-bottom:17px}.kpi{padding:0 20px}.kpi small,.kpi span{font-size:12px}.kpi b{font-size:28px;letter-spacing:-.055em;font-weight:600;margin:3px 0}
+.work{gap:17px}.check,.check.allok{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}.check summary{padding:0 0 11px 2px;font-size:14px;font-weight:600}.check summary::marker{color:var(--mute)}.check .top{padding:3px 0 12px}.check .issues{padding:10px 0}.check .pill{font-size:12px}.gradeTitle h2{font-size:21px;letter-spacing:-.04em;margin:2px 0 13px}
+.gridbox{border-radius:12px}.g thead th{background:var(--soft)}.g .nm{padding-left:12px}.g tr.grp td{background:#f6f7f9;font-size:12px;color:#4d5560;padding:7px 12px}.av,.av.A,.av.B{width:24px;height:24px;border-radius:7px;font-size:11px;background:#eef0f3;color:#4b5361}.person small{font-size:11px}.c.F i{background:#e5effb;color:#194e83}.c.ab i{background:repeating-linear-gradient(135deg,#f2f3f5 0 6px,#dce0e5 6px 7px)}.legend{font-size:12px}.legend .c i{height:19px}.drawer>form,.pop,.modal>div{box-shadow:0 14px 60px #1c202922}.drawer h2,.rules h2{letter-spacing:-.04em}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;padding:10px 14px;align-items:center}.logo{padding:0 5px}.mobsel{padding:0}.mobsel select{min-height:32px;font-size:13px}.sidefoot{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;padding:4px 0 0;margin-top:8px}.sidefoot>*{width:auto}.sh{display:block;grid-column:1/-1;padding:1px}.sh span{display:none}.head{padding-top:22px}.tabs{margin-top:15px}}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0}.kpi{border:0;padding:0 9px}.kpi+.kpi{border-left:1px solid var(--line)}.kpi b{font-size:21px}.kpi small,.kpi span{font-size:11px}.tabs{width:auto}.head h1{font-size:30px}.tabs button{padding:6px 9px}}
+}
+@media print{.gradeTitle{display:none}}
+</style>
+<style>@media screen{.logo svg{display:none}.logo b{font-size:17px;letter-spacing:-.6px}.logo small{display:block;margin-top:5px;font-size:13px}}@media(max-width:540px){.logo{grid-column:1/-1;padding:8px 5px 10px}}</style><style>.c.ab i{font-size:11px;font-weight:700;background:var(--absBg);color:var(--ink)}.pop .o{line-height:1.2}.g .c.ab i{width:100%}@media print{.c.ab i{font-size:8px}}</style><style>#clientSearch{width:calc(100% - 24px);margin:6px 12px 10px;border:1px solid var(--line);border-radius:8px;background:white;padding:8px;font-size:13px}.intake{border:1px solid var(--line);border-radius:18px;padding:0;width:min(900px,96vw);max-height:91vh;color:var(--ink);background:var(--bg);box-shadow:0 20px 90px #20202030}.intake::backdrop{background:#17181e55}.intake form{padding:22px;display:grid;gap:15px}.intake header,.intake footer{display:flex;justify-content:space-between;align-items:center;gap:10px}.intake footer{position:sticky;bottom:0;padding:12px 0;background:#fff}.intake small,.paynote{display:block;color:var(--mute);font-size:13px;line-height:1.5}.intake [data-msg],.intake [data-total]{font-weight:600;margin:0}.importscroll{max-width:100%;overflow:auto}.importscroll .tbl input[type=number]{width:80px}.intake :is(select,input):not([type=checkbox]){max-width:100%;border:1px solid var(--line);border-radius:7px;background:white;padding:7px}.intake .tbl{font-size:13px}.payrow{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr auto;align-items:end;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.payrow label{font-size:12px;display:grid;gap:3px}.paynote{max-width:760px}.intake h2{font-size:23px}.intake h3{font-size:16px}.intake [data-records]:empty{display:none}@media(max-width:900px){#clientSearch{display:none}}@media(max-width:600px){.payrow{grid-template-columns:1fr 1fr}.intake form{padding:14px}.intake footer{flex-wrap:wrap}}@media print{#clientSearch,.intake{display:none}}</style>
+<style>@media screen{
+:root,:root[data-theme]{--fol:#653bc9;--folInk:#fff;--ink:#251e32;--mute:#676372;--line:#e6e2ed;--soft:#f6f4f9;--soft2:#eee9f6;--side:#251839;--sideInk:#faf7ff;--sideMute:#c9bcd8;--ok:#17644e;--okSoft:#e1f3e9;--red:#a53a42;--redSoft:#fcecee}
+body{font-family:Inter,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;background:#fdfcfe}aside{background:var(--side);border:0;padding-inline:7px}
+.logo{padding:25px 12px 26px;gap:10px}.logo:before,.brandmark{content:"";box-sizing:border-box;width:32px;height:32px;border:7px solid #bd9cff;border-right-color:transparent;border-radius:50%;transform:rotate(-25deg);flex:none;display:inline-block}
+.logo b{font-size:21px;letter-spacing:-1px;color:white}.logo small{font-size:12px;color:#d4c5e1;margin-top:2px}
+.sh,.saved{color:var(--sideMute)}.sh button{color:#efddff}.sbtn{color:var(--sideInk);text-decoration:none}.sbtn:hover,.cl:hover{background:#37274d}.cl[aria-current=true]{background:#4b3569;box-shadow:inset 3px 0 #c19cff}.cl small{color:#d9cde6}.sidefoot{border-color:#483656}.cl b{color:white}.badge.good{background:#d9f3e6;color:#175e45}
+#clientSearch{color:white;background:#362747;border-color:#584468;border-radius:9px}#clientSearch::placeholder{color:#ccbed8}.sidefoot details>summary{cursor:pointer;color:#e3d7ed;padding:8px;font-size:13px}.sidefoot form{margin:0}
+.head{align-items:center;padding-top:31px}.head h1{font-weight:650;letter-spacing:-.055em}.head .sub{margin-top:4px}.month{background:white;border:1px solid var(--line)}.btn{font-weight:600}.btn.pri{background:#653bc9;border-color:#653bc9;color:white}.btn.pri:hover{background:#5330ab}
+.tabs{background:transparent;border-radius:0;border-bottom:1px solid var(--line);gap:5px;padding:0;width:auto;max-width:100%;margin-top:22px}.tabs button,.tabs button[aria-selected=true]{background:transparent;box-shadow:none;border-radius:0;padding:10px 10px;border-bottom:3px solid transparent;font-size:14px}.tabs button[aria-selected=true]{color:#513098;border-bottom-color:#7249cd}.tabs button:hover{background:#f4effb}.tabs .cnt{padding:1px 5px;background:var(--soft2);border-radius:6px}
+.kpis{background:#f3effa;border-radius:12px}.kpi{border-color:#dcd3e9}.kpi b{color:#402461}.check details>summary{color:#524261}.g thead th,.g tr.grp td,.g tr.cov td{background:#f7f5fa}.g th.we,.g td.we{background:#f9f7fc}.c.F i{background:#ece3fc;color:#513197}.g th.today .d{background:#653bc9;color:white}.g .c.T i{color:#575260}.c.AT i,.c.FA i{box-shadow:inset 0 0 0 1px var(--red)}.av.A{background:#ece6f7;color:#593e7c}.av.B{background:#e4f2ec;color:#2f6150}.pop .o.cur{background:#f4effb}
+#noCompany{max-width:650px;margin:clamp(35px,13vh,125px) auto;padding:35px 24px;text-align:left}#noCompany h2{font-size:clamp(29px,4vw,43px);letter-spacing:-.055em;line-height:1.1}#noCompany p{margin:12px 0 20px;color:var(--mute)}#noCompany:before{content:"";display:block;width:46px;height:46px;border:10px solid #ad8eea;border-right-color:transparent;border-radius:50%;transform:rotate(-25deg);margin-bottom:22px}
+@media(max-width:900px){aside{padding:12px}.logo{padding:6px}.sidefoot{gap:4px}.mobsel .saved{color:#dbd0e5}.sidefoot details[open]{width:100%}.tabs{margin-inline:16px}}
+}
+</style></body>
+</html>
