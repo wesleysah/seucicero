@@ -10,7 +10,31 @@ const cookieName=secure?'__Host-seucicero':'seucicero';
 const flags='; Path=/; HttpOnly; SameSite=Lax'+(secure?'; Secure':'');
 const fallback=await hash(randomBytes(30).toString('hex'));
 const bootstrap=process.env.INITIAL_USERS_JSON;
-if(bootstrap){for(const [id,pass] of Object.entries(JSON.parse(bootstrap))){if(!db.prepare('SELECT id FROM users WHERE id=?').get(id)){const {createUser}=await import('./db.mjs');await createUser(id,pass);}}}
+if (bootstrap) {
+ const { createUser } = await import('./db.mjs');
+ for (const [id, pass] of Object.entries(JSON.parse(bootstrap))) {
+  const user = db.prepare('SELECT password, temporary FROM users WHERE id=?').get(id);
+  if (!user) {
+   await createUser(id, pass);
+   continue;
+  }
+  if (!user.temporary) continue;
+  if (typeof pass !== 'string' || pass.length < 8 || pass.length > 200)
+   throw Error('Confira a senha inicial (8 a 200 caracteres).');
+  if (await verify(pass, user.password)) continue;
+  const updatedHash = await hash(pass);
+  db.exec('BEGIN IMMEDIATE');
+  try {
+   const update = db.prepare('UPDATE users SET password=? WHERE id=? AND temporary=1 AND password=?')
+    .run(updatedHash, id, user.password);
+   if (update.changes) db.prepare('DELETE FROM sessions WHERE user=?').run(id);
+   db.exec('COMMIT');
+  } catch (err) {
+   db.exec('ROLLBACK');
+   throw err;
+  }
+ }
+}
 const pdfAssets=new Map();
 for(const [route,file] of [['/pdf-code.gz','pdf.min.mjs'],['/pdf-worker.gz','pdf.worker.min.mjs']]){
  pdfAssets.set(route,gzipSync(await readFile(new URL(import.meta.resolve('pdfjs-dist/build/'+file)))));
